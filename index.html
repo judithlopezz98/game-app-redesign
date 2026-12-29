@@ -117,7 +117,8 @@
  <button class="card row-card" id="points-row" role="switch" aria-checked="false" aria-label="Use 2,450 GAME Points to save 6 euros"><svg class="pink"><use href="#i-tag"/></svg><span><b>Use 2,450 GAME Points</b><small>Save €6.00 on this order</small></span><span class="checkbox" aria-hidden="true"></span></button>
  <div class="card totals">
   <div class="row-between muted"><span>Subtotal</span><span class="price" id="subtotal">€94.94</span></div>
-  <div class="row-between muted"><span>Click &amp; Collect (Madrid Callao)</span><b class="green">Free</b></div>
+  <div class="row-between muted" id="cart-points-row" hidden><span>GAME Points (2,450 pts)</span><b class="green price" id="cart-points-discount">-€6.00</b></div>
+  <div class="row-between muted"><span id="cart-delivery-label">Click &amp; Collect (Madrid Callao)</span><b class="green" id="cart-delivery-cost">Free</b></div>
   <div class="row-between total"><b>Total</b><b class="price pink" id="total">€94.94</b></div>
   <button class="cta" data-go="shipping" id="checkout-btn">Proceed to checkout - €94.94</button>
  </div>
@@ -126,17 +127,20 @@
 <section class="view" data-view="checkout" aria-label="Checkout" tabindex="-1">
  <div class="detail-head"><button class="round" data-go="shipping" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Checkout</b><span class="round plain green"><svg><use href="#i-lock"/></svg></span></div>
  <h2 class="page-title">Delivery method</h2>
- <button class="option wide sel radio"><span class="radio-dot on"></span><span><b>Click &amp; Collect - Madrid Callao</b><small>Plaza del Callao, 2 • Ready in 2 hours</small></span><b class="green">Free</b></button>
- <button class="option wide radio"><span class="radio-dot"></span><span><b>Express Home Delivery</b><small>Arrives tomorrow by 14:00 (SEUR)</small></span><b class="price">€3.99</b></button>
+ <button class="option wide sel radio" data-delivery="collect"><span class="radio-dot on"></span><span><b>Click &amp; Collect - Madrid Callao</b><small>Plaza del Callao, 2 • Ready in 2 hours</small></span><b class="green">Free</b></button>
+ <button class="option wide radio" data-delivery="express"><span class="radio-dot"></span><span><b>Express Home Delivery</b><small>Arrives tomorrow by 14:00 (SEUR)</small></span><b class="price">€3.99</b></button>
+ <button class="option wide radio" data-delivery="standard"><span class="radio-dot"></span><span><b>Standard Delivery (48-72h)</b><small>Free on orders over €50 via Correos</small></span><b class="green">Free</b></button>
  <h2 class="page-title">Payment</h2>
  <button class="option wide sel radio"><span class="radio-dot on"></span><svg class="pink"><use href="#i-card"/></svg><span><b>Visa •••• 4821</b><small>Expires 09/28</small></span></button>
  <button class="option wide radio"><span class="radio-dot"></span><svg class="pink"><use href="#i-card"/></svg><span><b>Bizum</b><small>Instant mobile payment</small></span></button>
  <div class="card totals">
-  <h3>Order Summary (2 items)</h3>
-  <div class="row-between muted"><span>Elden Ring: Shadow Edition (PS5)</span><span class="price">€49.99</span></div>
-  <div class="row-between muted"><span>Astro Bot: Cosmic Tour (Pre-owned)</span><span class="price">€44.95</span></div>
-  <div class="row-between muted"><span>GAME Points earned</span><span class="pink price">+475 pts</span></div>
-  <div class="row-between total"><b>Total to pay</b><b class="price pink">€94.94</b></div>
+  <h3 id="checkout-summary-title">Order Summary (2 items)</h3>
+  <div id="checkout-items"></div>
+  <div class="row-between muted"><span>Subtotal</span><span class="price" id="checkout-subtotal">€94.94</span></div>
+  <div class="row-between muted" id="checkout-points-row" hidden><span>GAME Points (2,450 pts)</span><b class="green price" id="checkout-points-discount">-€6.00</b></div>
+  <div class="row-between muted"><span id="checkout-delivery-label">Click &amp; Collect (Madrid Callao)</span><b class="green" id="checkout-delivery-cost">Free</b></div>
+  <div class="row-between muted"><span>GAME Points earned</span><span class="pink price" id="checkout-points-earned">+475 pts</span></div>
+  <div class="row-between total"><b>Total to pay</b><b class="price pink" id="checkout-total">€94.94</b></div>
  </div>
  <button class="cta" id="pay-btn"><svg><use href="#i-lock"/></svg> Pay €94.94</button>
  <p class="fine">30-day returns in any GAME Spain store • Protected by 3D Secure</p>
@@ -238,11 +242,17 @@
  <button class="option wide sel radio"><span class="radio-dot on"></span><span><b>Home - Madrid Centro</b><small>Carlos Mendoza • +34 612 345 678<br>Calle de Gran Via, 42, 4º B • 28013 Madrid</small></span><em class="badge-mag sm">Default</em></button>
  <button class="option wide radio"><span class="radio-dot"></span><span><b>Office - Paseo de la Castellana</b><small>Paseo de la Castellana, 89 • 28046 Madrid</small></span></button>
  <h2 class="page-title">Shipping option</h2>
- <button class="option wide sel radio"><span class="radio-dot on"></span><span><b>Click &amp; Collect - Madrid Callao</b><small>Ready in 2 hours • Plaza del Callao, 2</small></span><b class="green">Free</b></button>
- <button class="option wide radio"><span class="radio-dot"></span><span><b>Express 24h Home Delivery</b><small>Tomorrow before 14:00 via SEUR</small></span><b class="price">€3.99</b></button>
- <button class="option wide radio"><span class="radio-dot"></span><span><b>Standard Delivery (48-72h)</b><small>Free on orders over €50 via Correos</small></span><b class="green">Free</b></button>
+ <button class="option wide sel radio" data-delivery="collect"><span class="radio-dot on"></span><span><b>Click &amp; Collect - Madrid Callao</b><small>Ready in 2 hours • Plaza del Callao, 2</small></span><b class="green">Free</b></button>
+ <button class="option wide radio" data-delivery="express"><span class="radio-dot"></span><span><b>Express 24h Home Delivery</b><small>Tomorrow before 14:00 via SEUR</small></span><b class="price">€3.99</b></button>
+ <button class="option wide radio" data-delivery="standard"><span class="radio-dot"></span><span><b>Standard Delivery (48-72h)</b><small>Free on orders over €50 via Correos</small></span><b class="green">Free</b></button>
  <label class="field-lbl">Delivery instructions (optional)<textarea rows="2" aria-label="Delivery instructions, optional" placeholder="Doorbell code, concierge hours, or preferred time..."></textarea></label>
- <button class="cta" data-go="checkout">Continue to Payment <span aria-hidden="true">→</span></button>
+ <div class="card totals">
+  <div class="row-between muted"><span>Subtotal</span><span class="price" id="shipping-subtotal">€94.94</span></div>
+  <div class="row-between muted" id="shipping-points-row" hidden><span>GAME Points (2,450 pts)</span><b class="green price" id="shipping-points-discount">-€6.00</b></div>
+  <div class="row-between muted"><span id="shipping-delivery-label">Click &amp; Collect (Madrid Callao)</span><b class="green" id="shipping-delivery-cost">Free</b></div>
+  <div class="row-between total"><b>Total</b><b class="price pink" id="shipping-total">€94.94</b></div>
+ </div>
+ <button class="cta" data-go="checkout" id="shipping-cta">Continue to Payment <span aria-hidden="true">→</span></button>
 </section>
 
 <section class="view" data-view="confirmation" aria-label="Order confirmed" tabindex="-1">
@@ -251,8 +261,8 @@
   <span class="confirm-check"><svg><use href="#i-check"/></svg></span>
   <p class="kicker center">ORDER&nbsp; #GM-2027-84920</p>
   <h2>Thanks, Carlos!</h2>
-  <p class="muted">Your Click &amp; Collect order is being prepared at<br><b>GAME Madrid Callao</b>.</p>
-  <div class="points-earned"><span><svg class="inline pink"><use href="#i-star"/></svg> GAME Points earned</span><b class="pink price">+475 pts</b></div>
+  <p class="muted" id="confirm-delivery-text">Your Click &amp; Collect order is being prepared at<br><b>GAME Madrid Callao</b>.</p>
+  <div class="points-earned"><span><svg class="inline pink"><use href="#i-star"/></svg> GAME Points earned</span><b class="pink price" id="confirm-points-earned">+475 pts</b></div>
  </div>
  <div class="card">
   <div class="row-between"><h3>Pickup status</h3><span class="badge-green">Ready in ~2h</span></div>
@@ -260,7 +270,7 @@
   <div class="status-row"><svg class="pink"><use href="#i-store"/></svg><span><b>Preparing in store</b><small>Madrid Callao • Plaza del Callao, 2</small></span></div>
   <div class="status-row"><svg class="pink"><use href="#i-qr"/></svg><span><b>Show pickup QR at counter</b><small>We will send a push alert when ready</small></span></div>
  </div>
- <div class="card"><h3>Items in this order</h3><div id="confirm-items"></div></div>
+ <div class="card"><h3>Items in this order</h3><div id="confirm-items"></div><div id="confirm-totals"></div></div>
  <button class="cta" data-go="account">Track order in Account</button>
  <button class="cta ghost" data-go="home">Continue shopping</button>
 </section>
@@ -278,7 +288,8 @@
 
 <div class="scrim" id="notif-scrim" hidden></div>
 <aside class="notif-panel" id="notif-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="notif-title" inert>
- <div class="notif-head"><h2 id="notif-title">Notifications</h2><button class="linkbtn pink" id="notif-read-all">Mark all read</button><button class="round" id="notif-close" aria-label="Close notifications">×</button></div>
+ <div class="notif-head"><h2 id="notif-title">Notifications</h2><button class="notif-close" id="notif-close" aria-label="Close notifications" title="Close notifications"><span>Close</span><span class="notif-close-x" aria-hidden="true">×</span></button></div>
+ <div class="notif-actions"><button class="linkbtn pink" id="notif-read-all">Mark all read</button></div>
  <div id="notif-list"></div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

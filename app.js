@@ -31,13 +31,57 @@ $$('.apphead').forEach(h=>h.innerHTML=head);
 let cart=[{...games[0],name:'Elden Ring: Shadow Edition',meta:'PS5 • Brand New',qty:1},
           {...games[1],name:'Astro Bot: Cosmic Tour',meta:'PS5',preBadge:true,qty:1}];
 let usePoints=false;
+const DELIVERY={
+ collect:{label:'Click & Collect (Madrid Callao)',cost:0},
+ express:{label:'Express Home Delivery (SEUR)',cost:3.99},
+ standard:{label:'Standard Delivery (48-72h)',cost:0}};
+let deliveryId='collect';
+function orderTotals(){
+ const subtotal=cart.reduce((a,i)=>a+i.qty*i.price,0);
+ const discount=usePoints?Math.min(6,subtotal):0;
+ const shipping=cart.length?DELIVERY[deliveryId].cost:0;
+ const total=Math.max(0,subtotal-discount+shipping);
+ return{subtotal,discount,shipping,total,earned:Math.round(subtotal*5),
+  count:cart.reduce((a,i)=>a+i.qty,0),delivery:DELIVERY[deliveryId]};
+}
+function setRow(prefix,t){
+ $('#'+prefix+'-subtotal').textContent=money(t.subtotal);
+ const row=$('#'+prefix+'-points-row');
+ row.hidden=!(t.discount>0);
+ $('#'+prefix+'-points-discount').textContent='-'+money(t.discount);
+ $('#'+prefix+'-delivery-label').textContent=t.delivery.label;
+ const cost=$('#'+prefix+'-delivery-cost');
+ cost.textContent=t.shipping?money(t.shipping):'Free';
+ cost.classList.toggle('green',!t.shipping);
+ $('#'+prefix+'-total').textContent=money(t.total);
+}
+function renderTotals(){
+ const t=orderTotals();
+ $('#subtotal').textContent=money(t.subtotal);
+ const prow=$('#cart-points-row');prow.hidden=!(t.discount>0);
+ $('#cart-points-discount').textContent='-'+money(t.discount);
+ $('#cart-delivery-label').textContent=t.delivery.label;
+ const ccost=$('#cart-delivery-cost');
+ ccost.textContent=t.shipping?money(t.shipping):'Free';
+ ccost.classList.toggle('green',!t.shipping);
+ $('#total').textContent=money(t.total);
+ $('#checkout-btn').textContent='Proceed to checkout - '+money(t.total);
+ $('#checkout-btn').disabled=!cart.length;
+ setRow('shipping',t);setRow('checkout',t);
+ $('#shipping-cta').disabled=!cart.length;
+ $('#checkout-summary-title').textContent='Order Summary ('+t.count+(t.count===1?' item':' items')+')';
+ $('#checkout-items').innerHTML=cart.map(i=>
+  `<div class="row-between muted"><span>${i.name}${i.qty>1?' x'+i.qty:''}</span><span class="price">${money(i.price*i.qty)}</span></div>`).join('');
+ $('#checkout-points-earned').textContent='+'+t.earned+' pts';
+ $('#pay-btn').innerHTML='<svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg> Pay '+money(t.total);
+ $('#pay-btn').disabled=!cart.length;
+ return t;
+}
 function renderCart(){
- const n=cart.reduce((a,i)=>a+i.qty,0),sub=cart.reduce((a,i)=>a+i.qty*i.price,0);
- const total=Math.max(0,sub-(usePoints?6:0));
+ const n=cart.reduce((a,i)=>a+i.qty,0);
  $('#cart-badge').textContent=n;
  $('#cart-count-label').textContent=n+(n===1?' item':' items');
- $('#subtotal').textContent=money(sub);$('#total').textContent=money(total);
- $('#checkout-btn').textContent='Proceed to checkout - '+money(total);
+ renderTotals();
  $('#cart-items').innerHTML=cart.map((i,x)=>`<div class="cart-item"><img src="${i.img}" alt="${i.name} cover artwork">
   <div class="info"><h3>${i.name}</h3><p class="meta">${i.preBadge?'<span class="badge-brown">PRE-OWNED</span>':''}${i.meta}</p>
   <span class="qty" role="group" aria-label="Quantity for ${i.name}"><button data-qty="${x},-1" aria-label="Decrease quantity of ${i.name}">−</button>${i.qty}<button data-qty="${x},1" aria-label="Increase quantity of ${i.name}">+</button></span></div>
@@ -76,7 +120,7 @@ $$('.plat,.stockrow').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');b.setA
 $$('.option:not(.wide)').forEach(b=>b.onclick=()=>{
  b.parentElement.querySelectorAll('.option').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});
  b.classList.add('sel');b.setAttribute('aria-checked','true');});
-$$('.option.wide').forEach(b=>b.onclick=()=>{
+$$('.option.wide:not([data-delivery])').forEach(b=>b.onclick=()=>{
  let s=b.previousElementSibling;const group=[b];
  while(s&&s.classList.contains('option')){group.push(s);s=s.previousElementSibling}
  s=b.nextElementSibling;while(s&&s.classList.contains('option')){group.push(s);s=s.nextElementSibling}
@@ -88,12 +132,27 @@ $$('.chips .chip:not([data-filter])').forEach(c=>c.onclick=()=>{if(c.closest('.f
 $$('.fav').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Remove from favourites':'Add to favourites');toast(on?'Added to favourites':'Removed from favourites')});
 $$('.alert-row.toggle').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-checked',on);});
 $('#points-row').onclick=()=>{usePoints=!usePoints;$('#points-row').setAttribute('aria-checked',usePoints);
- $('#points-row .checkbox').classList.toggle('on',usePoints);renderCart();};
+ $('#points-row .checkbox').classList.toggle('on',usePoints);renderTotals();};
+$$('[data-delivery]').forEach(b=>b.onclick=()=>{
+ deliveryId=b.dataset.delivery;
+ $$('[data-delivery]').forEach(x=>{const on=x.dataset.delivery===deliveryId;
+  x.classList.toggle('sel',on);x.setAttribute('aria-checked',on);
+  const d=x.querySelector('.radio-dot');if(d)d.classList.toggle('on',on);});
+ renderTotals();});
 $('#notify-btn').onclick=e=>{e.currentTarget.innerHTML='Alert set - we will notify you';};
 $('#pay-btn').onclick=()=>{
- const total=cart.reduce((a,i)=>a+i.qty*i.price,0)-(usePoints?6:0);
- $('#confirm-paid').textContent='Paid '+money(Math.max(0,total))+' via Visa •••• 4821';
+ const t=orderTotals();
+ $('#confirm-paid').textContent='Paid '+money(t.total)+' via Visa •••• 4821';
+ $('#confirm-points-earned').textContent='+'+t.earned+' pts';
+ $('#confirm-delivery-text').innerHTML=deliveryId==='collect'
+  ?'Your Click &amp; Collect order is being prepared at<br><b>GAME Madrid Callao</b>.'
+  :'Your order is on its way with<br><b>'+t.delivery.label+'</b>.';
  $('#confirm-items').innerHTML=cart.map(i=>`<div class="confirm-item"><img src="${i.img}" alt="${i.name} cover artwork"><span><b>${i.name}</b><small>${i.meta} • Qty ${i.qty}</small></span><b class="price">${money(i.price*i.qty)}</b></div>`).join('');
+ $('#confirm-totals').innerHTML=
+  `<div class="row-between muted"><span>Subtotal</span><span class="price">${money(t.subtotal)}</span></div>`
+  +(t.discount>0?`<div class="row-between muted"><span>GAME Points (2,450 pts)</span><b class="green price">-${money(t.discount)}</b></div>`:'')
+  +`<div class="row-between muted"><span>${t.delivery.label}</span><b class="${t.shipping?'price':'green'}">${t.shipping?money(t.shipping):'Free'}</b></div>`
+  +`<div class="row-between total"><b>Total paid</b><b class="price pink">${money(t.total)}</b></div>`;
  cart=[];usePoints=false;$('#points-row').setAttribute('aria-checked','false');$('#points-row .checkbox').classList.remove('on');renderCart();
  go('confirmation');toast('Order confirmed - demo, no payment made');};
 $$('.set-store').forEach(b=>b.onclick=()=>{b.textContent='My store';});
