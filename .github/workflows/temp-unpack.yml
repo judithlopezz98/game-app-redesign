@@ -1,8 +1,10 @@
 name: temp-unpack
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'game-app-redesign.zip'
+      - '.github/workflows/temp-unpack.yml'
 permissions:
   contents: write
 jobs:
@@ -15,23 +17,21 @@ jobs:
           set -eux
           rm -rf /tmp/unpack && mkdir -p /tmp/unpack
           unzip -q game-app-redesign.zip -d /tmp/unpack
-          find /tmp/unpack -maxdepth 3 -print | head -n 200
           src=/tmp/unpack
           if [ ! -f "$src/index.html" ]; then
             idx=$(find /tmp/unpack -name index.html -print | awk '{print length, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
             test -n "$idx"
             src=$(dirname "$idx")
           fi
-          echo "Source: $src"
           ls -la "$src"
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a "$src"/. .
           rm -f game-app-redesign.zip
           rm -f .github/workflows/temp-unpack.yml
           rm -rf __MACOSX
-          find . -path ./.git -prune -o -name .DS_Store -type f -print -delete
+          find . -name .DS_Store -type f -delete || true
           test -f index.html
-          grep -R -i -n "onboarding" index.html js css 2>/dev/null | head -n 50 || true
+          ls -la
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
