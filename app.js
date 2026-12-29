@@ -47,7 +47,7 @@ function renderCart(){
    cart[x].qty+=d;if(cart[x].qty<1)cart.splice(x,1);renderCart()});
  $$('[data-del]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.del,1);renderCart()});
 }
-const tabFor={home:'home',catalog:'catalog',cart:'cart',account:'account',detail:'catalog',preorder:'catalog',outofstock:'catalog',checkout:'cart',stores:'home',search:'home'};
+const tabFor={home:'home',catalog:'catalog',cart:'cart',account:'account',detail:'catalog',preorder:'catalog',outofstock:'catalog',checkout:'cart',stores:'home',search:'catalog',edit:'account',shipping:'cart',confirmation:'cart'};
 function go(v){
  $$('.view').forEach(s=>s.classList.toggle('active',s.dataset.view===v));
  $('#tabbar').style.display=v==='onboarding'?'none':'flex';
@@ -75,14 +75,19 @@ $$('.option.wide').forEach(b=>b.onclick=()=>{
  s=b.nextElementSibling;while(s&&s.classList.contains('option')){group.push(s);s=s.nextElementSibling}
  group.forEach(x=>{x.classList.remove('sel');const d=x.querySelector('.radio-dot');if(d)d.classList.remove('on')});
  b.classList.add('sel');const d=b.querySelector('.radio-dot');if(d)d.classList.add('on');});
-$$('.chips .chip:not([data-filter])').forEach(c=>c.onclick=()=>{
+$$('.chips .chip:not([data-filter])').forEach(c=>c.onclick=()=>{if(c.closest('.fav-plats')){c.classList.toggle('sel');return;}
  c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');});
 $$('.fav').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
 $$('.alert-row.toggle').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
 $('#points-row').onclick=()=>{usePoints=!usePoints;
  $('#points-row .checkbox').classList.toggle('on',usePoints);renderCart();};
 $('#notify-btn').onclick=e=>{e.currentTarget.innerHTML='Alert set - we will notify you';};
-$('#pay-btn').onclick=e=>{e.currentTarget.textContent='Demo only - no payment made';};
+$('#pay-btn').onclick=()=>{
+ const total=cart.reduce((a,i)=>a+i.qty*i.price,0)-(usePoints?6:0);
+ $('#confirm-paid').textContent='Paid '+money(Math.max(0,total))+' via Visa •••• 4821';
+ $('#confirm-items').innerHTML=cart.map(i=>`<div class="confirm-item"><img src="${i.img}" alt=""><span><b>${i.name}</b><small>${i.meta} • Qty ${i.qty}</small></span><b class="price">${money(i.price*i.qty)}</b></div>`).join('');
+ cart=[];usePoints=false;$('#points-row .checkbox').classList.remove('on');renderCart();
+ go('confirmation');toast('Order confirmed - demo, no payment made');};
 $$('.set-store').forEach(b=>b.onclick=()=>{b.textContent='My store';});
 $('#theme-btn').onclick=()=>{const l=$('#screen').classList.toggle('light');
  $('#theme-label').textContent=l?'Light':'Dark';};
@@ -137,25 +142,53 @@ $$('.bellbtn').forEach(b=>b.onclick=openNotifs);
 $('#notif-close').onclick=closeNotifs;$('#notif-scrim').onclick=closeNotifs;
 $('#notif-read-all').onclick=()=>{notifs.forEach(x=>x.read=true);renderNotifs();toast('All notifications marked as read');};
 renderNotifs();
-/* search */
-const popular=['Elden Ring','PS5','Switch 2','Pre-owned','Cyberpunk','Witcher','Mario Kart'];
-$('#popular-chips').innerHTML=popular.map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('');
+/* search results, as Judith screen */
+const searchGames=[
+ {...games[0],smeta:'PS5 • In stock at Madrid Callao',spre:'Pre-owned from €34.95',act:'Add',actCls:''},
+ {id:'nightreign',name:'Elden Ring: Nightreign',smeta:'PS5 / Xbox • Pre-order available',price:54.99,img:'assets/elden.jpg',plat:'PS5',act:'Reserve',actCls:'dark',view:'preorder'},
+ {id:'helmet',name:"Shadow Collector's Helmet Edition",kw:'elden ring shadow',smeta:'',sout:'Out of stock online & in store',price:199.99,img:'assets/switch2.jpg',plat:'PS5',act:'Notify me',actCls:'ghostb',view:'outofstock'},
+ {...games[1],name:'Astro Bot: Cosmic Tour',smeta:'PS5 • In stock at Madrid Callao',spre:'Pre-owned - tested & guaranteed',act:'Add',actCls:''},
+ {...games[4],name:'Cyberpunk 2077 Ultimate',smeta:'PS5 • Winter drop -30%',spre:'Pre-owned from €29.95',act:'Add',actCls:''},
+ {...games[5],name:'The Witcher IV: Polaris',smeta:'PS5 • Pre-order - 14 Nov 2027',price:5,act:'Reserve',actCls:'dark'},
+ {...games[6],name:'Nintendo Switch 2 Mario Kart Bundle',smeta:'',sout:'Sold out online & Madrid Callao',act:'Notify me',actCls:'ghostb'},
+ {...games[7],name:'Mario Kart World',smeta:'Switch 2 • In stock at Madrid Callao',act:'Add',actCls:''},
+ {...games[8],name:'Hyper Kart Galaxy',smeta:'Switch 2 • New & pre-owned',act:'Add',actCls:''},
+ {...games[2],name:'EA Sports FC 27',smeta:'PS5 • In stock at Madrid Callao',spre:'Pre-owned €39.95',act:'Add',actCls:''},
+];
+let recent=['Switch 2','DualSense Edge','Pre-owned PS5'];
+function renderRecent(){
+ $('#recent-chips').innerHTML=recent.map(q=>`<button class="chip" data-q="${q}"><svg><use href="#i-clock"/></svg>${q}</button>`).join('');
+ $$('#recent-chips .chip').forEach(c=>c.onclick=()=>{$('#search-input').value=c.dataset.q;renderSearch(c.dataset.q);});
+}
 function renderSearch(q=''){
  const needle=q.trim().toLowerCase();
- const list=games.filter(g=>!needle||(g.name.replace(/<br>/g,' ')+' '+g.plat+' '+(g.pre?'pre-owned':'new')).toLowerCase().includes(needle));
- $('#search-grid').innerHTML=list.map(g=>card(g,true)).join('');
+ const list=searchGames.filter(g=>!needle||(g.name+' '+(g.kw||'')+' '+g.plat+' '+(g.spre?'pre-owned':'')).toLowerCase().includes(needle)
+   ||(needle==='pre-owned ps5'&&g.spre)||(needle==='switch 2'&&g.plat==='Switch 2'));
+ $('#search-list').innerHTML=list.map(g=>`<article class="result" data-open="${g.view||'detail'}">
+  <div class="art"><img src="${g.img}" alt="">${g.badge&&g.id==='elden'?`<span class="badge-mag">${g.badge}</span>`:''}</div>
+  <div class="info"><h3>${g.name}</h3>
+  ${g.smeta?`<p>${g.smeta}</p>`:''}${g.spre?`<p class="pre">${g.spre}</p>`:''}${g.sout?`<p class="out">${g.sout}</p>`:''}
+  <div class="buyrow"><span class="price pink">${money(g.price)}</span>
+  <button class="act ${g.actCls}" data-act="${g.act}" data-name="${g.name}">${g.act}</button></div></div></article>`).join('');
  $('#search-empty').hidden=list.length>0;
- $('#search-count').textContent=list.length+(list.length===1?' result':' results');
+ $('#search-count').textContent=list.length+(list.length===1?' match':' matches');
  $('#search-title').textContent=needle?('Results for "'+q.trim()+'"'):'All games';
  bindDynamic();
+ $$('#search-list .act').forEach(b=>b.onclick=e=>{e.stopPropagation();
+   if(b.dataset.act==='Add'){const g=searchGames.find(x=>x.name===b.dataset.name);
+     const ex=cart.find(i=>i.name===g.name);if(ex)ex.qty++;else cart.push({...g,meta:g.plat+' - Brand New',qty:1});
+     renderCart();const bd=$('#cart-badge');bd.classList.remove('pulse');void bd.offsetWidth;bd.classList.add('pulse');
+     toast(g.name+' added to cart');}
+   else if(b.dataset.act==='Reserve')go('preorder');
+   else{go('outofstock');toast('Restock alert set for '+b.dataset.name);}});
 }
 $('#search-input').addEventListener('input',e=>renderSearch(e.target.value));
 $('#search-clear').onclick=()=>{$('#search-input').value='';renderSearch('');$('#search-input').focus();};
-$$('#popular-chips .chip').forEach(c=>c.onclick=()=>{$('#search-input').value=c.dataset.q;renderSearch(c.dataset.q);});
+$('#recent-clear').onclick=()=>{recent=[];renderRecent();toast('Recent searches cleared');};
 $$('.head-search').forEach(inp=>{inp.addEventListener('focus',()=>{go('search');
  setTimeout(()=>$('#search-input').focus(),60);});
  inp.addEventListener('input',()=>{$('#search-input').value=inp.value;renderSearch(inp.value);});});
-renderSearch('');
+renderRecent();renderSearch('Elden Ring');
 /* theme: real toggle, persisted */
 function applyTheme(light){$('#screen').classList.toggle('light',light);
  $('#theme-label').textContent=light?'Light':'Dark';
@@ -164,7 +197,9 @@ $('#theme-btn').onclick=()=>{const l=!$('#screen').classList.contains('light');a
  toast(l?'Light mode on':'Dark mode on');};
 try{if(localStorage.getItem('game-theme')==='light')applyTheme(true);}catch(e){}
 /* remaining buttons do something */
-$('#settings-btn').onclick=()=>toast('Settings: appearance is below in Account');
+$('#save-profile').onclick=()=>{const n=$('#edit-name').value.trim()||'Carlos Mendoza';
+ document.querySelector('.profile h2').textContent=n;go('account');toast('Profile saved');};
+$('#new-address').onclick=()=>toast('New address form - demo');
 $('#show-pass').onclick=()=>toast('Socio GAME pass #ES-849201 - 2,450 pts');
 $('#tradein-btn').onclick=()=>toast('Trade-in estimate: up to 35.00 for recent PS5 titles');
 $('#filters-btn').onclick=()=>toast('Filters: platform chips above, Under 60 active');

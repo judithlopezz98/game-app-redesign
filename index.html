@@ -28,6 +28,8 @@
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7s-5 0-5-2.5C7 2 12 3 12 7zm0 0s5 0 5-2.5C17 2 12 3 12 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 7l1.4-2.4h4.2L15.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </defs></svg>
 <main class="views">
@@ -115,12 +117,12 @@
   <div class="row-between muted"><span>Subtotal</span><span class="price" id="subtotal">€94.94</span></div>
   <div class="row-between muted"><span>Click &amp; Collect (Madrid Callao)</span><b class="green">Free</b></div>
   <div class="row-between total"><b>Total</b><b class="price pink" id="total">€94.94</b></div>
-  <button class="cta" data-go="checkout" id="checkout-btn">Proceed to checkout - €94.94</button>
+  <button class="cta" data-go="shipping" id="checkout-btn">Proceed to checkout - €94.94</button>
  </div>
 </section>
 
 <section class="view" data-view="checkout">
- <div class="detail-head"><button class="round" data-go="cart" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Checkout</b><span class="round plain green"><svg><use href="#i-lock"/></svg></span></div>
+ <div class="detail-head"><button class="round" data-go="shipping" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Checkout</b><span class="round plain green"><svg><use href="#i-lock"/></svg></span></div>
  <h2 class="page-title">Delivery method</h2>
  <button class="option wide sel radio"><span class="radio-dot on"></span><span><b>Click &amp; Collect - Madrid Callao</b><small>Plaza del Callao, 2 • Ready in 2 hours</small></span><b class="green">Free</b></button>
  <button class="option wide radio"><span class="radio-dot"></span><span><b>Express Home Delivery</b><small>Arrives tomorrow by 14:00 (SEUR)</small></span><b class="price">€3.99</b></button>
@@ -141,7 +143,7 @@
 
 <section class="view" data-view="account">
  <div class="apphead"></div>
- <div class="profile"><img src="assets/avatar.jpg" alt="Carlos Mendoza"><div><h2>Carlos Mendoza</h2><p class="kicker">SOCIO GAME &nbsp;•&nbsp; #ES-849201</p></div><button class="round" id="settings-btn" aria-label="Settings"><svg><use href="#i-gear"/></svg></button></div>
+ <div class="profile"><img src="assets/avatar.jpg" alt="Carlos Mendoza"><div><h2>Carlos Mendoza</h2><p class="kicker">SOCIO GAME &nbsp;•&nbsp; #ES-849201</p></div><button class="round" data-go="edit" aria-label="Edit profile"><svg><use href="#i-gear"/></svg></button></div>
  <div class="points-card">
   <div class="row-between"><small>GAME POINTS BALANCE</small><span class="qr"><svg><use href="#i-qr"/></svg></span></div>
   <div class="points">2,450 pts</div><p>Worth €6.00 in store &amp; online</p>
@@ -213,13 +215,61 @@
   <div class="row-between"><span class="muted small">Pre-owned trade-in counter</span><button class="chip sm set-store">Set as my store</button></div></div>
 </section>
 
+
+<section class="view" data-view="edit">
+ <div class="detail-head"><button class="round" data-go="account" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Edit Profile</b><span class="round plain"></span></div>
+ <div class="edit-avatar"><img src="assets/avatar.jpg" alt="Carlos Mendoza"><span class="cam"><svg><use href="#i-camera"/></svg></span></div>
+ <p class="kicker center">SOCIO GAME &nbsp;•&nbsp; #ES-849201</p>
+ <label class="field-lbl">Full name<input id="edit-name" value="Carlos Mendoza"></label>
+ <label class="field-lbl">Email address<input id="edit-email" type="email" value="carlos.mendoza@madrid.es"></label>
+ <label class="field-lbl">Mobile phone (for SMS stock alerts)<input id="edit-phone" type="tel" value="+34 612 849 302"></label>
+ <h3 class="lbl">Favorite platforms</h3>
+ <div class="chips fav-plats"><button class="chip sel">PS5</button><button class="chip sel">Switch 2</button><button class="chip">Xbox</button><button class="chip">PC</button></div>
+ <button class="card row-card" data-go="stores"><span><small>Preferred GAME Store</small><b>GAME Madrid Callao</b></span><svg class="chev"><use href="#i-chev"/></svg></button>
+ <button class="cta" id="save-profile">Save profile changes</button>
+</section>
+
+<section class="view" data-view="shipping">
+ <div class="detail-head"><button class="round" data-go="cart" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Shipping &amp; Address</b><span class="pink price small">1 / 3</span></div>
+ <div class="steps"><span class="on"><i></i>1. Shipping</span><span><i></i>2. Payment</span><span><i></i>3. Confirm</span></div>
+ <div class="sec-head"><h2>Delivery address</h2><button class="linkbtn pink" id="new-address">+ New address</button></div>
+ <button class="option wide sel radio"><span class="radio-dot on"></span><span><b>Home - Madrid Centro</b><small>Carlos Mendoza • +34 612 345 678<br>Calle de Gran Via, 42, 4º B • 28013 Madrid</small></span><em class="badge-mag sm">Default</em></button>
+ <button class="option wide radio"><span class="radio-dot"></span><span><b>Office - Paseo de la Castellana</b><small>Paseo de la Castellana, 89 • 28046 Madrid</small></span></button>
+ <h2 class="page-title">Shipping option</h2>
+ <button class="option wide sel radio"><span class="radio-dot on"></span><span><b>Click &amp; Collect - Madrid Callao</b><small>Ready in 2 hours • Plaza del Callao, 2</small></span><b class="green">Free</b></button>
+ <button class="option wide radio"><span class="radio-dot"></span><span><b>Express 24h Home Delivery</b><small>Tomorrow before 14:00 via SEUR</small></span><b class="price">€3.99</b></button>
+ <button class="option wide radio"><span class="radio-dot"></span><span><b>Standard Delivery (48-72h)</b><small>Free on orders over €50 via Correos</small></span><b class="green">Free</b></button>
+ <label class="field-lbl">Delivery instructions (optional)<textarea rows="2" placeholder="Doorbell code, concierge hours, or preferred time..."></textarea></label>
+ <button class="cta" data-go="checkout">Continue to Payment <span aria-hidden="true">→</span></button>
+</section>
+
+<section class="view" data-view="confirmation">
+ <div class="detail-head"><button class="round" data-go="home" aria-label="Close"><span class="x">×</span></button><b>Order Confirmed</b><span class="green price small">3 / 3</span></div>
+ <div class="card confirm-hero">
+  <span class="confirm-check"><svg><use href="#i-check"/></svg></span>
+  <p class="kicker center">ORDER&nbsp; #GM-2027-84920</p>
+  <h2>Thanks, Carlos!</h2>
+  <p class="muted">Your Click &amp; Collect order is being prepared at<br><b>GAME Madrid Callao</b>.</p>
+  <div class="points-earned"><span><svg class="inline pink"><use href="#i-star"/></svg> GAME Points earned</span><b class="pink price">+475 pts</b></div>
+ </div>
+ <div class="card">
+  <div class="row-between"><h3>Pickup status</h3><span class="badge-green">Ready in ~2h</span></div>
+  <div class="status-row"><svg class="green"><use href="#i-check"/></svg><span><b>Order confirmed</b><small id="confirm-paid">Paid €94.94 via Visa •••• 4821</small></span></div>
+  <div class="status-row"><svg class="pink"><use href="#i-store"/></svg><span><b>Preparing in store</b><small>Madrid Callao • Plaza del Callao, 2</small></span></div>
+  <div class="status-row"><svg class="pink"><use href="#i-qr"/></svg><span><b>Show pickup QR at counter</b><small>We will send a push alert when ready</small></span></div>
+ </div>
+ <div class="card"><h3>Items in this order</h3><div id="confirm-items"></div></div>
+ <button class="cta" data-go="account">Track order in Account</button>
+ <button class="cta ghost" data-go="home">Continue shopping</button>
+</section>
+
 <section class="view" data-view="search">
- <div class="detail-head"><button class="round" data-go="home" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Search</b><span class="round plain"></span></div>
- <label class="searchbar big"><svg><use href="#i-search"/></svg><input id="search-input" placeholder="Search games, platforms..." aria-label="Search games" autocomplete="off"><button id="search-clear" aria-label="Clear search">×</button></label>
- <h3 class="lbl">Popular right now</h3>
- <div class="chips" id="popular-chips"></div>
- <div class="sec-head"><h2 id="search-title">All games</h2><span class="count" id="search-count"></span></div>
- <div class="grid" id="search-grid"></div>
+ <div class="search-top"><button class="round" data-go="home" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+ <label class="searchbar big"><svg><use href="#i-search"/></svg><input id="search-input" value="Elden Ring" placeholder="Search games, platforms..." aria-label="Search games" autocomplete="off"><button id="search-clear" aria-label="Clear search">×</button></label></div>
+ <div class="sec-head"><span class="muted small">Recent searches</span><button class="linkbtn pink small" id="recent-clear">Clear</button></div>
+ <div class="chips" id="recent-chips"></div>
+ <div class="sec-head"><h2 id="search-title">Results</h2><span class="count" id="search-count"></span></div>
+ <div id="search-list"></div>
  <div class="empty" id="search-empty" hidden><svg><use href="#i-search"/></svg><b>No results</b><p class="muted">Try another title or platform, like PS5 or Switch 2.</p></div>
 </section>
 </main>
