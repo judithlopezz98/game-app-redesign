@@ -588,12 +588,83 @@ if(photoBtn&&photoInput){photoBtn.onclick=()=>photoInput.click();
  let step=1;const total=3;
  const dots=[...document.querySelectorAll('#ob-dots i')];
  const next=document.querySelector('#ob-next'),back=document.querySelector('#ob-back'),skip=document.querySelector('#ob-skip'),live=document.querySelector('#ob-live');
+ const storeInput=document.querySelector('#ob-store-input'),storeResults=document.querySelector('#ob-store'),storeHint=document.querySelector('#ob-store-hint'),locateBtn=document.querySelector('#ob-locate');
+ /* Sample of the hundreds of GAME stores in Spain, searchable by city, postcode or name */
+ const stores=[
+  {name:'GAME Madrid Callao',city:'Madrid',area:'Plaza del Callao, 2',postcode:'28013',lat:40.4203,lon:-3.7058},
+  {name:'GAME Gran Vía',city:'Madrid',area:'Calle Gran Vía, 48',postcode:'28013',lat:40.4200,lon:-3.7085},
+  {name:'GAME Puerta del Sol',city:'Madrid',area:'Calle Preciados, 19',postcode:'28013',lat:40.4169,lon:-3.7035},
+  {name:'GAME Barcelona Diagonal',city:'Barcelona',area:'Avinguda Diagonal',postcode:'08019',lat:41.4036,lon:2.1744},
+  {name:'GAME Barcelona Sants',city:'Barcelona',area:'Estació de Sants',postcode:'08014',lat:41.3790,lon:2.1400},
+  {name:'GAME Mataró',city:'Mataró',area:'Centre',postcode:'08301',lat:41.5381,lon:2.4447},
+  {name:'GAME Valencia Colón',city:'Valencia',area:'Carrer de Colom',postcode:'46004',lat:39.4699,lon:-0.3763},
+  {name:'GAME Sevilla Nervión',city:'Sevilla',area:'Nervión',postcode:'41018',lat:37.3828,lon:-5.9732},
+  {name:'GAME Bilbao Gran Vía',city:'Bilbao',area:'Gran Vía de Don Diego',postcode:'48001',lat:43.2630,lon:-2.9350},
+  {name:'GAME Zaragoza Centro',city:'Zaragoza',area:'Paseo Independencia',postcode:'50004',lat:41.6488,lon:-0.8891},
+  {name:'GAME Málaga Centro',city:'Málaga',area:'Centro histórico',postcode:'29015',lat:36.7213,lon:-4.4214},
+  {name:'GAME Alicante Centro',city:'Alicante',area:'Avenida Maisonnave',postcode:'03003',lat:38.3452,lon:-0.4810},
+  {name:'GAME Palma Centre',city:'Palma',area:'Centre',postcode:'07002',lat:39.5696,lon:2.6502},
+  {name:'GAME A Coruña',city:'A Coruña',area:'Centro',postcode:'15003',lat:43.3623,lon:-8.3960},
+  {name:'GAME Vigo Centro',city:'Vigo',area:'Príncipe',postcode:'36202',lat:42.2366,lon:-8.7207},
+  {name:'GAME Gijón Centro',city:'Gijón',area:'Centro',postcode:'33206',lat:43.5322,lon:-5.6611},
+  {name:'GAME Murcia Centro',city:'Murcia',area:'Gran Vía',postcode:'30005',lat:37.9922,lon:-1.1307},
+  {name:'GAME Granada Centro',city:'Granada',area:'Centro',postcode:'18001',lat:37.1773,lon:-3.5986},
+  {name:'GAME Córdoba Centro',city:'Córdoba',area:'Centro',postcode:'14001',lat:37.8882,lon:-4.7794},
+  {name:'GAME Valladolid Centro',city:'Valladolid',area:'Centro',postcode:'47001',lat:41.6523,lon:-4.7245}
+ ];
+ let selectedStore=stores[0].name,userPos=null;
  function selected(sel){return [...document.querySelectorAll(sel+' .sel')].map(b=>b.dataset.value)}
  function save(){
-  const prefs={platforms:selected('#ob-platforms'),localStock:document.querySelector('#ob-stock').classList.contains('sel'),genres:selected('#ob-genres'),store:selected('#ob-store')[0]||'',alerts:selected('#ob-alerts'),done:true};
+  const prefs={platforms:selected('#ob-platforms'),localStock:document.querySelector('#ob-stock').classList.contains('sel'),genres:selected('#ob-genres'),store:selectedStore,alerts:selected('#ob-alerts'),done:true};
   try{localStorage.setItem('game-onboarding',JSON.stringify(prefs))}catch(e){}
   return prefs;
  }
+ function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+ function distanceKm(a,b){
+  const r=6371,dLa=(b.lat-a.lat)*Math.PI/180,dLo=(b.lon-a.lon)*Math.PI/180;
+  const h=Math.sin(dLa/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLo/2)**2;
+  return 2*r*Math.asin(Math.sqrt(h));
+ }
+ function renderStores(){
+  const q=norm(storeInput.value.trim());
+  let list=stores.filter(s=>!q||norm(s.name+' '+s.city+' '+s.area+' '+s.postcode).includes(q));
+  if(userPos)list=list.map(s=>({...s,dist:distanceKm(userPos,s)})).sort((a,b)=>a.dist-b.dist);
+  else if(!q)list=list.slice(0,3);
+  if(!list.length){
+   storeResults.innerHTML='<p class="ob-store-empty">No stores match that search. Try another city or postcode.</p>';
+   storeHint.textContent='No stores found';
+   return;
+  }
+  storeResults.innerHTML=list.map(s=>{
+   const sel=s.name===selectedStore;
+   const dist=s.dist!=null?'<span class="dist">'+(s.dist<10?s.dist.toFixed(1):Math.round(s.dist))+' km</span>':'';
+   return '<button class="ob-store'+(sel?' sel':'')+'" role="radio" aria-checked="'+sel+'" data-value="'+s.name+'"><svg aria-hidden="true"><use href="#i-store"/></svg><span><b>'+s.name+'</b><small>'+s.area+' · '+s.postcode+' '+s.city+'</small></span>'+dist+'<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>';
+  }).join('');
+  storeResults.querySelectorAll('.ob-store').forEach(b=>b.onclick=()=>{
+   selectedStore=b.dataset.value;renderStores();save();
+   storeHint.textContent='Favourite store: '+selectedStore.replace(/^GAME /,'');
+  });
+ }
+ storeInput.addEventListener('input',()=>{
+  renderStores();
+  const q=storeInput.value.trim();
+  storeHint.textContent=q?storeResults.querySelectorAll('.ob-store').length+' store(s) matching "'+q+'"':(userPos?'Nearest stores to you':'Suggested stores near Madrid Centro');
+ });
+ locateBtn.onclick=()=>{
+  if(!navigator.geolocation){storeHint.textContent='Location is not available here. Search by city or postcode.';storeInput.focus();return;}
+  locateBtn.setAttribute('aria-busy','true');locateBtn.querySelector('span').textContent='Locating';
+  storeHint.textContent='Finding stores near you...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+   userPos={lat:pos.coords.latitude,lon:pos.coords.longitude};
+   locateBtn.removeAttribute('aria-busy');locateBtn.querySelector('span').textContent='Near me';
+   renderStores();storeHint.textContent='Nearest stores to you, closest first';
+  },()=>{
+   locateBtn.removeAttribute('aria-busy');locateBtn.querySelector('span').textContent='Near me';
+   storeHint.textContent='We could not get your location. Search by city or postcode.';
+   storeInput.focus();
+  },{timeout:8000,maximumAge:300000});
+ };
+ renderStores();
  function show(n){
   step=Math.min(total,Math.max(1,n));
   document.querySelectorAll('.ob-step').forEach(s=>s.hidden=+s.dataset.step!==step);
@@ -606,9 +677,6 @@ if(photoBtn&&photoInput){photoBtn.onclick=()=>photoInput.click();
  }
  document.querySelectorAll('#ob-platforms .plat,#ob-genres .plat').forEach(b=>b.onclick=()=>{
   b.classList.toggle('sel');b.setAttribute('aria-pressed',b.classList.contains('sel'));save();});
- document.querySelectorAll('#ob-store .plat').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#ob-store .plat').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});
-  b.classList.add('sel');b.setAttribute('aria-checked','true');save();});
  document.querySelectorAll('#ob-stock,.ob-alert').forEach(b=>b.onclick=()=>{
   b.classList.toggle('sel');const on=b.classList.contains('sel');
   b.setAttribute('aria-pressed',on);b.querySelector('.checkbox').classList.toggle('on',on);save();});
