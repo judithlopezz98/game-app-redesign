@@ -73,18 +73,19 @@
 
 <section class="view" data-view="catalog" aria-label="Game catalog" tabindex="-1">
  <div class="apphead"></div>
- <div class="sec-head big"><h2>Game Catalog</h2><span class="count">148 results</span></div>
+ <div class="sec-head big"><h2>Game Catalog</h2><span class="count" id="catalog-count" aria-live="polite">7 results</span></div>
  <div class="chips" id="filters">
-  <button class="chip" id="filters-btn"><svg><use href="#i-sliders"/></svg>Filters</button>
+  <button class="chip" id="filters-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Filters, 2 active"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Filters <em class="filters-count" id="filters-count">2</em></button>
   <button class="chip sel" aria-pressed="true" data-filter="PS5">PS5</button>
   <button class="chip" aria-pressed="false" data-filter="Switch 2">Switch 2</button>
   <button class="chip" aria-pressed="false" data-filter="Pre-owned">Pre-owned</button>
   <button class="chip" aria-pressed="false" data-filter="Xbox">Xbox</button>
  </div>
- <div class="subrow"><span class="chip dark-mag" id="price-chip">Under €60 <button aria-label="Remove filter" id="remove-price">×</button></span><button class="sort" id="sort-btn">⇅ Best sellers</button></div>
+ <div class="subrow"><div class="active-filters" id="active-filters" aria-label="Active filters"></div><button class="sort" id="sort-btn" aria-label="Sort catalog, currently Best sellers">⇅ Best sellers</button></div>
  <div class="grid" id="catalog-grid"></div>
- <button class="promo" data-go="preorder"><span><small class="yellow">PRE-ORDER</small><b>The Witcher IV: Polaris</b><small>Only €5.00 deposit today • 14 Nov 2027</small></span><span class="arrow">→</span></button>
- <button class="promo" data-go="outofstock"><span><small class="yellow">CONSOLE BUNDLE</small><b>Nintendo Switch 2 Mario Kart Bundle</b><small>Sold out online &amp; Madrid Callao</small></span><span class="arrow">→</span></button>
+ <div class="empty catalog-empty" id="catalog-empty" hidden><svg aria-hidden="true"><use href="#i-search"/></svg><b>No games match these filters</b><p class="muted">Try removing a filter or two.</p><button class="cta ghost" id="catalog-clear">Clear all filters</button></div>
+ <button class="promo catalog-promo" data-go="preorder"><span><small class="yellow">PRE-ORDER</small><b>The Witcher IV: Polaris</b><small>Only €5.00 deposit today • 14 Nov 2027</small></span><span class="arrow">→</span></button>
+ <button class="promo catalog-promo" data-go="outofstock"><span><small class="yellow">CONSOLE BUNDLE</small><b>Nintendo Switch 2 Mario Kart Bundle</b><small>Sold out online &amp; Madrid Callao</small></span><span class="arrow">→</span></button>
 </section>
 
 <section class="view" data-view="detail" aria-label="Game details" tabindex="-1">
@@ -291,6 +292,23 @@
  <div class="notif-head"><h2 id="notif-title">Notifications</h2><button class="notif-close" id="notif-close" aria-label="Close notifications" title="Close notifications"><span>Close</span><span class="notif-close-x" aria-hidden="true">×</span></button></div>
  <div class="notif-actions"><button class="linkbtn pink" id="notif-read-all">Mark all read</button></div>
  <div id="notif-list"></div>
+</aside>
+<div class="scrim" id="filter-scrim" hidden></div>
+<aside class="filter-panel" id="filter-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="filter-title" inert>
+ <div class="filter-head"><h2 id="filter-title">Filters</h2><button class="notif-close" id="filter-close" aria-label="Close filters" title="Close filters"><span>Close</span><span class="notif-close-x" aria-hidden="true">×</span></button></div>
+ <div class="filter-body">
+  <h3 class="lbl filter-lbl" id="fg-platform">Platform</h3>
+  <div class="filter-opts" role="group" aria-labelledby="fg-platform" data-group="platforms"></div>
+  <h3 class="lbl filter-lbl" id="fg-status">Condition &amp; availability</h3>
+  <div class="filter-opts" role="group" aria-labelledby="fg-status" data-group="status"></div>
+  <h3 class="lbl filter-lbl" id="fg-price">Price</h3>
+  <div class="filter-opts" role="group" aria-labelledby="fg-price" data-group="prices"></div>
+  <h3 class="lbl filter-lbl" id="fg-genre">Genre</h3>
+  <div class="filter-opts" role="group" aria-labelledby="fg-genre" data-group="genres"></div>
+  <h3 class="lbl filter-lbl" id="fg-sort">Sort by</h3>
+  <div class="filter-opts" role="radiogroup" aria-labelledby="fg-sort" data-group="sort"></div>
+ </div>
+ <div class="filter-foot"><button class="cta ghost" id="filter-clear">Clear all</button><button class="cta" id="filter-apply">Show results</button></div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav class="tabbar" id="tabbar" aria-label="Primary">

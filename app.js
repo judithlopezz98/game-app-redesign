@@ -9,17 +9,118 @@ const games=[
  {id:'switch2',name:'Nintendo Switch 2<br>Mario Kart Bundle',meta:'Switch 2 - Sold out',catMeta:'Switch 2 - Sold out',price:469.99,img:'assets/switch2.jpg',badge:'SOLD OUT',plat:'Switch 2',view:'outofstock'},
  {id:'mariokart',name:'Mario Kart World',meta:'Switch 2 - In stock',catMeta:'Switch 2 - In stock Callao',price:69.99,img:'assets/mariokart.jpg',plat:'Switch 2',view:'detail'},
  {id:'kart',name:'Hyper Kart Galaxy',meta:'Switch 2 • New & Pre-owned',catMeta:'Switch 2 • New & Pre-owned',price:54.99,img:'assets/kart.jpg',plat:'Switch 2',pre:true},
+ {id:'spiderman2',name:"Marvel's<br>Spider-Man 2",meta:'PS5 • New Release',catMeta:'PS5 • In stock Callao',price:69.99,img:'assets/spiderman2.jpg',badge:'NEW',plat:'PS5',view:'detail'},
+ {id:'granturismo7',name:'Gran Turismo 7',meta:'PS5 • Pre-owned €34.95',catMeta:'PS5 • Pre-owned, tested',price:34.95,img:'assets/granturismo7.jpg',badge:'PRE-OWNED',brown:true,plat:'PS5',pre:true,view:'detail'},
+ {id:'ff7rebirth',name:'Final Fantasy VII<br>Rebirth',meta:'PS5 • Pre-owned €44.95',catMeta:'PS5 • In stock Callao',price:59.99,img:'assets/ff7rebirth.jpg',badge:'-15%',plat:'PS5',pre:true,view:'detail'},
+ {id:'silenthillf',name:'Silent Hill f',meta:'PS5 • Sold out',catMeta:'PS5 • Sold out',price:69.99,img:'assets/silenthillf.jpg',badge:'SOLD OUT',plat:'PS5',view:'detail'},
+ {id:'donkeykong',name:'Donkey Kong<br>Bananza',meta:'Switch 2 • New Release',catMeta:'Switch 2 • In stock Callao',price:69.99,img:'assets/donkeykong.jpg',badge:'NEW',plat:'Switch 2',view:'detail'},
+ {id:'pokemonza',name:'Pokemon<br>Legends: Z-A',meta:'Switch 2 • Pre-order',catMeta:'Switch 2 • Pre-order',price:59.99,img:'assets/pokemonza.jpg',badge:'PRE-ORDER',plat:'Switch 2',view:'detail'},
+ {id:'kirbyair',name:'Kirby Air Riders',meta:'Switch 2 • New Release',catMeta:'Switch 2 • In stock Callao',price:64.99,img:'assets/kirbyair.jpg',badge:'NEW',plat:'Switch 2',view:'detail'},
+ {id:'forza5',name:'Forza Horizon 5',meta:'Xbox • Pre-owned €29.95',catMeta:'Xbox • Pre-owned, tested',price:29.95,img:'assets/forza5.jpg',badge:'PRE-OWNED',brown:true,plat:'Xbox',pre:true,view:'detail'},
+ {id:'starfield',name:'Starfield',meta:'Xbox / PC • In stock',catMeta:'Xbox • In stock Callao',price:49.99,img:'assets/starfield.jpg',plat:'Xbox',view:'detail'},
+ {id:'baldursgate3',name:"Baldur's Gate 3",meta:'PC • In stock',catMeta:'PC • In stock Callao',price:59.99,img:'assets/baldursgate3.jpg',plat:'PC',view:'detail'},
+ {id:'hades2',name:'Hades II',meta:'PC • Pre-order',catMeta:'PC • Pre-order',price:29.99,img:'assets/hades2.jpg',badge:'PRE-ORDER',plat:'PC',view:'detail'},
+ {id:'minecraft',name:'Minecraft',meta:'All platforms • Pre-owned €19.95',catMeta:'PS5 • Switch 2 • Xbox • PC',price:29.99,img:'assets/minecraft.jpg',badge:'-25%',plat:'PS5',pre:true,view:'detail'},
 ];
 const money=n=>'€'+n.toFixed(2);
-function card(g,cat){return `<article class="game" data-open="${g.view||''}" ${g.view?`role="button" tabindex="0" aria-label="${g.name.replace(/<br>/g,' ')}, view details"`:``}>
+function card(g,cat){return `<article class="game" data-game="${g.id}" data-open="${g.view||''}" ${g.view?`role="button" tabindex="0" aria-label="${g.name.replace(/<br>/g,' ')}, view details"`:``}>
  <div class="art"><img src="${g.img}" alt="${g.name.replace(/<br>/g,' ')} cover artwork">${g.badge?`<span class="${g.brown?'badge-brown':'badge-mag'}">${g.badge}</span>`:''}</div>
  <h3>${g.name}</h3><p>${cat?g.catMeta:g.meta}</p>
  <div class="buyrow"><span class="price">${money(g.price)}</span>
  <button class="addbtn" data-add aria-label="Add ${g.name.replace(/<br>/g,' ')} to cart"><svg><use href="#i-bag"/></svg></button></div></article>`}
 $('#home-grid').innerHTML=games.slice(0,4).map(g=>card(g)).join('');
-function renderCatalog(f='PS5'){
- const list=games.slice(0,5).filter(g=>f==='Pre-owned'?g.pre:g.plat===f);
- $('#catalog-grid').innerHTML=(list.length?list:games.slice(0,2)).map(g=>card(g,true)).join('');
+/* --- catalog filters: real state, panel, active chips --- */
+const CATALOG_META={
+ elden:{prePrice:34.95,plats:['PS5'],status:['new','preowned'],genre:'RPG'},
+ astro:{plats:['PS5'],status:['preowned'],genre:'Platformer'},
+ fc27:{prePrice:39.95,plats:['PS5'],status:['preowned'],genre:'Sports'},
+ ghost:{plats:['PS5'],status:['new'],genre:'Action-adventure'},
+ cyber:{prePrice:29.95,plats:['PS5','Xbox','PC'],status:['new','preowned'],genre:'RPG'},
+ witcher:{plats:['PS5'],status:['preorder'],genre:'RPG'},
+ switch2:{plats:['Switch 2'],status:['outofstock'],genre:'Console'},
+ mariokart:{plats:['Switch 2'],status:['new'],genre:'Racing'},
+ kart:{plats:['Switch 2'],status:['new','preowned'],genre:'Racing'},
+ spiderman2:{plats:['PS5'],status:['new'],genre:'Action-adventure'},
+ granturismo7:{plats:['PS5'],status:['preowned'],genre:'Racing'},
+ ff7rebirth:{prePrice:44.95,plats:['PS5'],status:['new','preowned'],genre:'RPG'},
+ silenthillf:{plats:['PS5'],status:['outofstock'],genre:'Horror'},
+ donkeykong:{plats:['Switch 2'],status:['new'],genre:'Platformer'},
+ pokemonza:{plats:['Switch 2'],status:['preorder'],genre:'RPG'},
+ kirbyair:{plats:['Switch 2'],status:['new'],genre:'Racing'},
+ forza5:{plats:['Xbox','PC'],status:['preowned'],genre:'Racing'},
+ starfield:{plats:['Xbox','PC'],status:['new'],genre:'RPG'},
+ baldursgate3:{plats:['PC'],status:['new'],genre:'RPG'},
+ hades2:{plats:['PC'],status:['preorder'],genre:'Action-adventure'},
+ minecraft:{prePrice:19.95,plats:['PS5','Switch 2','Xbox','PC'],status:['new','preowned'],genre:'Sandbox'}};
+games.forEach(g=>Object.assign(g,CATALOG_META[g.id]));
+const FILTER_GROUPS={
+ platforms:[['PS5','PS5'],['Switch 2','Switch 2'],['Xbox','Xbox'],['PC','PC']],
+ status:[['new','New'],['preowned','Pre-owned'],['preorder','Pre-order'],['outofstock','Out of stock']],
+ prices:[['under40','Under €40'],['40to60','€40 - €60'],['over60','Over €60']],
+ genres:[['RPG','RPG'],['Action-adventure','Action-adventure'],['Platformer','Platformer'],['Sports','Sports'],['Racing','Racing'],['Horror','Horror'],['Sandbox','Sandbox'],['Console','Console']]};
+const SORTS=[['best','Best sellers'],['low','Price: low to high'],['high','Price: high to low'],['name','Name: A to Z']];
+const sortLabel=id=>(SORTS.find(x=>x[0]===id)||SORTS[0])[1];
+/* initial state matches Judith catalog screen: PS5 chip + Under 60 chip */
+let appliedFilters={platforms:new Set(['PS5']),status:new Set(),prices:new Set(['under40','40to60']),genres:new Set()};
+let catalogSort='best';
+const cloneFilters=f=>({platforms:new Set(f.platforms),status:new Set(f.status),prices:new Set(f.prices),genres:new Set(f.genres)});
+function normalizeFilters(f){if(f.prices.size===3)f.prices.clear();return f;}
+function priceMatch(price,bucket){return bucket==='under40'?price<40:bucket==='40to60'?price>=40&&price<=60:price>60;}
+function filteredGames(f,sort){
+ let list=games.filter(g=>
+  (!f.platforms.size||g.plats.some(x=>f.platforms.has(x)))&&
+  (!f.status.size||g.status.some(x=>f.status.has(x)))&&
+  (!f.genres.size||f.genres.has(g.genre))&&
+  (!f.prices.size||[...f.prices].some(b=>priceMatch(g.price,b))));
+ if(sort==='low')list=[...list].sort((a,b)=>a.price-b.price);
+ else if(sort==='high')list=[...list].sort((a,b)=>b.price-a.price);
+ else if(sort==='name')list=[...list].sort((a,b)=>a.name.replace(/<br>/g,' ').localeCompare(b.name.replace(/<br>/g,' ')));
+ return list;
+}
+function activeFilterCount(f){
+ const priceCount=(f.prices.size===2&&f.prices.has('under40')&&f.prices.has('40to60'))?1:f.prices.size;
+ return f.platforms.size+f.status.size+f.genres.size+priceCount;
+}
+function activeChips(f){
+ const chips=[];
+ const label=(group,value)=>(FILTER_GROUPS[group].find(x=>x[0]===value)||[value,value])[1];
+ f.platforms.forEach(v=>chips.push({label:label('platforms',v),group:'platforms',values:[v]}));
+ f.status.forEach(v=>chips.push({label:label('status',v),group:'status',values:[v]}));
+ if(f.prices.size===2&&f.prices.has('under40')&&f.prices.has('40to60'))
+  chips.push({label:'Under €60',group:'prices',values:['under40','40to60']});
+ else f.prices.forEach(v=>chips.push({label:label('prices',v),group:'prices',values:[v]}));
+ f.genres.forEach(v=>chips.push({label:label('genres',v),group:'genres',values:[v]}));
+ return chips;
+}
+function syncCatalogChrome(){
+ const n=activeFilterCount(appliedFilters);
+ const badge=$('#filters-count');badge.textContent=n;badge.hidden=n===0;
+ $('#filters-btn').setAttribute('aria-label','Filters'+(n?', '+n+' active':''));
+ $('#filters-btn').classList.toggle('sel',n>0);
+ $$('#filters .chip[data-filter]').forEach(c=>{
+  const v=c.dataset.filter;
+  const on=v==='Pre-owned'?appliedFilters.status.has('preowned'):appliedFilters.platforms.has(v);
+  c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on);});
+ const chips=activeChips(appliedFilters);
+ $('#active-filters').innerHTML=chips.length?chips.map((c,i)=>
+  `<span class="chip dark-mag">${c.label} <button type="button" data-remove-chip="${i}" aria-label="Remove ${c.label} filter">×</button></span>`).join('')
+  :'<span class="muted small">All games</span>';
+ $$('[data-remove-chip]').forEach(b=>b.onclick=()=>{
+  const c=chips[+b.dataset.removeChip];
+  c.values.forEach(v=>appliedFilters[c.group].delete(v));
+  renderCatalog();});
+ const sb=$('#sort-btn');
+ sb.textContent='⇅ '+sortLabel(catalogSort);
+ sb.setAttribute('aria-label','Sort catalog, currently '+sortLabel(catalogSort));
+}
+function renderCatalog(){
+ normalizeFilters(appliedFilters);
+ const list=filteredGames(appliedFilters,catalogSort);
+ $('#catalog-grid').innerHTML=list.map(g=>card(g,true)).join('');
+ $('#catalog-count').textContent=list.length+(list.length===1?' result':' results');
+ $('#catalog-empty').hidden=list.length>0;
+ $$('.catalog-promo').forEach(el=>el.hidden=list.length===0);
+ syncCatalogChrome();
  bindDynamic();
 }
 const head=`<div class="headrow"><div class="brand">GAME <span class="es">ES</span></div>
@@ -102,18 +203,97 @@ function go(v,focus=true){
  $('.views').scrollTop=0;
  if(focus){const s=document.querySelector(`[data-view="${v}"]`);if(s)s.focus({preventScroll:true});}
 }
+
+/* generic game detail: every catalog game opens its own ficha */
+let currentDetail=null;
+function openDetail(g){
+ const view=document.querySelector('[data-view="detail"]');
+ const plain=g.name.replace(/<br>/g,' ');
+ const isPre=g.status.includes('preorder'),isOut=g.status.includes('outofstock');
+ const hasNew=g.status.includes('new'),hasPreOwned=g.status.includes('preowned');
+ const img=view.querySelector('.detail-art img');
+ img.src=g.img;img.alt=plain+' cover artwork';
+ const badge=view.querySelector('.detail-art .badge-mag');
+ badge.textContent=isPre?'PRE-ORDER':isOut?'SOLD OUT':(g.badge||'');
+ badge.style.display=badge.textContent?'':'none';
+ const pegi=view.querySelector('.badge-dark');
+ pegi.textContent=g.genre==='Horror'?'PEGI 18':g.genre==='Racing'||g.genre==='Platformer'||g.genre==='Sandbox'?'PEGI 3':g.genre==='Sports'?'PEGI 3':'PEGI 16';
+ view.querySelector('.kicker').textContent=(g.plats.join(' - ')+' • '+g.genre).toUpperCase();
+ view.querySelector('.detail-title').textContent=plain;
+ view.querySelector('.rating').innerHTML='<svg class="yellow" aria-hidden="true"><use href="#i-star"/></svg>'+(4.5+(g.id.length%5)/10).toFixed(1)+' <span class="muted">('+(210+g.id.length*37)+')</span>';
+ const priceRow=view.querySelector('.price-row');
+ priceRow.innerHTML='<span class="price">'+money(g.price)+'</span><span class="pink small">+'+Math.round(g.price*5)+' GAME Points</span>';
+ /* editions */
+ const editions=[];
+ if(isPre){editions.push({label:'Pre-order deposit today',price:5,note:'Rest on launch day'});
+  editions.push({label:'Pay in full today',price:g.price,note:'Charged now'});}
+ else if(isOut){editions.push({label:'Out of stock',price:g.price,note:'Restock alert available'});}
+ else{
+  if(hasNew)editions.push({label:'Brand New',price:g.price});
+  if(hasPreOwned)editions.push({label:'Pre-owned',price:g.prePrice||(Math.round(g.price*.7*100)/100-.04),badge:'-30%'});
+  if(!editions.length)editions.push({label:'Brand New',price:g.price});}
+ const two=view.querySelector('.two');
+ two.innerHTML=editions.map((e,i)=>'<button class="option'+(i===0?' sel':'')+'" role="radio" aria-checked="'+(i===0)+'" data-edition="'+i+'"><span>'+e.label
+  +(e.badge?' <em class="badge-brown">'+e.badge+'</em>':'')
+  +' <svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></span><b class="pink price">'+money(e.price)+'</b>'
+  +(e.note?'<small>'+e.note+'</small>':'')+'</button>').join('');
+ currentDetail={game:g,edition:editions[0]};
+ const cta=view.querySelector('[data-add]');
+ const syncCta=()=>{cta.innerHTML=isOut
+   ?'<svg aria-hidden="true"><use href="#i-bell"/></svg> Notify me when in stock'
+   :isPre?'<svg aria-hidden="true"><use href="#i-tag"/></svg> Pre-order now - '+money(currentDetail.edition.price)+(currentDetail.edition.price===5?' deposit':'')
+   :'<svg aria-hidden="true"><use href="#i-bag"/></svg> Add to cart - '+money(currentDetail.edition.price);};
+ syncCta();
+ two.querySelectorAll('.option').forEach(b=>b.onclick=()=>{
+  two.querySelectorAll('.option').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});
+  b.classList.add('sel');b.setAttribute('aria-checked','true');
+  currentDetail.edition=editions[+b.dataset.edition];syncCta();});
+ /* platforms */
+ const chips=[...view.querySelectorAll('.chips')][0];
+ chips.innerHTML=g.plats.map((pl,i)=>'<button class="chip'+(i===0?' sel':'')+'" aria-pressed="'+(i===0)+'">'+pl+'</button>').join('');
+ chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  chips.querySelectorAll('.chip').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});
+  c.classList.add('sel');c.setAttribute('aria-pressed','true');
+  if(currentDetail)currentDetail.platform=c.textContent;});
+ currentDetail.platform=g.plats[0];
+ /* stock */
+ const stock=view.querySelector('.card .row-between');
+ stock.innerHTML='<b><svg class="inline pink" aria-hidden="true"><use href="#i-store"/></svg> GAME Madrid Callao</b>'
+  +(isOut?'<span class="badge-red" style="position:static">Out of stock</span>'
+    :isPre?'<span class="badge-mag">Pre-order open</span>'
+    :'<span class="badge-green">In stock ('+(3+g.id.length%7)+' left)</span>');
+ const stockSub=view.querySelectorAll('.card .row-between')[1];
+ if(stockSub)stockSub.innerHTML='<span>'+(isOut?'Sold out online &amp; Madrid Callao':isPre?'Day-1 pickup or free launch delivery':'Click &amp; Collect ready in 2 hours • Free')+'</span><button class="linkbtn pink" data-go="stores">Change store</button>';
+ /* overview */
+ const paras=[...view.querySelectorAll('p.muted')];
+ if(paras.length)paras[paras.length-1].textContent=plain+' for '+g.plats.join(', ')+'. '
+  +(hasPreOwned&&!isPre?'Pre-owned copies are tested in store and covered by a 1-year warranty. ':'')
+  +(isPre?'Reserve today and pick it up on launch day at Madrid Callao, or get free launch delivery. '
+    :isOut?'Set a restock alert and we will notify you the moment new units arrive. '
+    :'Order now for Click & Collect in 2 hours at Madrid Callao, or express home delivery.');
+ bindDynamic();
+}
 function bindDynamic(){
  $$('[data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.go)});
- $$('[data-open]').forEach(c=>{c.onclick=()=>{if(c.dataset.open)go(c.dataset.open)};
-  c.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&c.dataset.open){e.preventDefault();go(c.dataset.open)}}});
+ $$('[data-open]').forEach(c=>{const open=()=>{if(!c.dataset.open)return;
+   const g=games.find(x=>x.id===c.dataset.game);
+   if(g&&c.dataset.open==='detail')openDetail(g);
+   go(c.dataset.open);};
+  c.onclick=open;
+  c.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&c.dataset.open){e.preventDefault();open()}}});
  $$('[data-add]').forEach(b=>b.onclick=e=>{e.stopPropagation();addToCart(b)});
 }
 renderCatalog();renderCart();bindDynamic();go('onboarding',false);
 
 $$('#filters .chip[data-filter]').forEach(c=>c.onclick=()=>{
- $$('#filters .chip[data-filter]').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});
- c.classList.add('sel');c.setAttribute('aria-pressed','true');
- renderCatalog(c.dataset.filter);bindDynamic();});
+ const v=c.dataset.filter;
+ const set=v==='Pre-owned'?appliedFilters.status:appliedFilters.platforms;
+ const key=v==='Pre-owned'?'preowned':v;
+ if(set.has(key))set.delete(key);else set.add(key);
+ renderCatalog();});
+$('#catalog-clear').onclick=()=>{
+ appliedFilters={platforms:new Set(),status:new Set(),prices:new Set(),genres:new Set()};
+ renderCatalog();toast('All filters cleared');};
 $$('.plat,.stockrow').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');b.setAttribute('aria-pressed',b.classList.contains('sel'));
  const cb=b.querySelector('.checkbox');if(cb)cb.classList.toggle('on',b.classList.contains('sel'));
 });
@@ -169,6 +349,12 @@ function addToCart(btn){
   item={...g,name:g.name.replace(/<br>/g,' '),meta:g.plat+' - Brand New',qty:1};}
  else if(btn.closest('[data-view=preorder]')){
   item={...games.find(g=>g.id==='witcher'),name:'The Witcher IV: Polaris (deposit)',meta:'PS5 - Pre-order deposit',price:5,qty:1};}
+ else if(btn.closest('[data-view=detail]')&&currentDetail){
+  const g=currentDetail.game;
+  if(g.status.includes('outofstock')){toast('Restock alert set for '+g.name.replace(/<br>/g,' '));return;}
+  item={...g,name:g.name.replace(/<br>/g,' ')+(currentDetail.edition.price===5?' (deposit)':''),
+   meta:(currentDetail.platform||g.plat)+' - '+currentDetail.edition.label,
+   price:currentDetail.edition.price,qty:1};}
  else item={...games[0],name:'Elden Ring: Shadow Edition',meta:'PS5 - Brand New',qty:1};
  const ex=cart.find(i=>i.name===item.name);
  if(ex)ex.qty++;else cart.push(item);
@@ -241,6 +427,13 @@ const searchGames=[
  {...games[8],name:'Hyper Kart Galaxy',smeta:'Switch 2 • New & pre-owned',act:'Add',actCls:''},
  {...games[2],name:'EA Sports FC 27',smeta:'PS5 • In stock at Madrid Callao',spre:'Pre-owned €39.95',act:'Add',actCls:''},
 ];
+games.slice(9).forEach(g=>{
+ const isPre=g.status.includes('preorder'),isOut=g.status.includes('outofstock');
+ searchGames.push({...g,name:g.name.replace(/<br>/g,' '),
+  smeta:isOut?'':g.plats.join(' / ')+' • '+(isPre?'Pre-order available':'In stock at Madrid Callao'),
+  spre:g.status.includes('preowned')?'Pre-owned - tested & guaranteed':undefined,
+  sout:isOut?'Out of stock online & in store':undefined,
+  act:isPre?'Reserve':isOut?'Notify me':'Add',actCls:isPre?'dark':isOut?'ghostb':''});});
 let recent=['Switch 2','DualSense Edge','Pre-owned PS5'];
 function renderRecent(){
  $('#recent-chips').innerHTML=recent.map(q=>`<button class="chip" data-q="${q}"><svg><use href="#i-clock"/></svg>${q}</button>`).join('');
@@ -248,9 +441,9 @@ function renderRecent(){
 }
 function renderSearch(q=''){
  const needle=q.trim().toLowerCase();
- const list=searchGames.filter(g=>!needle||(g.name+' '+(g.kw||'')+' '+g.plat+' '+(g.spre?'pre-owned':'')).toLowerCase().includes(needle)
+ const list=searchGames.filter(g=>!needle||(g.name+' '+(g.kw||'')+' '+g.plat+' '+(g.plats?g.plats.join(' '):'')+' '+(g.genre||'')+' '+(g.status?g.status.join(' '):'')+' '+(g.spre?'pre-owned':'')).toLowerCase().includes(needle)
    ||(needle==='pre-owned ps5'&&g.spre)||(needle==='switch 2'&&g.plat==='Switch 2'));
- $('#search-list').innerHTML=list.map(g=>`<article class="result" data-open="${g.view||'detail'}" role="button" tabindex="0" aria-label="${g.name}, view details">
+ $('#search-list').innerHTML=list.map(g=>`<article class="result" data-game="${g.id}" data-open="${g.view||'detail'}" role="button" tabindex="0" aria-label="${g.name}, view details">
   <div class="art"><img src="${g.img}" alt="${g.name} cover artwork">${g.badge&&g.id==='elden'?`<span class="badge-mag">${g.badge}</span>`:''}</div>
   <div class="info"><h3>${g.name}</h3>
   ${g.smeta?`<p>${g.smeta}</p>`:''}${g.spre?`<p class="pre">${g.spre}</p>`:''}${g.sout?`<p class="out">${g.sout}</p>`:''}
@@ -265,7 +458,8 @@ function renderSearch(q=''){
      const ex=cart.find(i=>i.name===g.name);if(ex)ex.qty++;else cart.push({...g,meta:g.plat+' - Brand New',qty:1});
      renderCart();const bd=$('#cart-badge');bd.classList.remove('pulse');void bd.offsetWidth;bd.classList.add('pulse');
      toast(g.name+' added to cart');}
-   else if(b.dataset.act==='Reserve')go('preorder');
+   else if(b.dataset.act==='Reserve'){const g=games.find(x=>x.name.replace(/<br>/g,' ')===b.dataset.name);
+     if(g&&g.id!=='witcher'){openDetail(g);go('detail');}else go('preorder');}
    else{go('outofstock');toast('Restock alert set for '+b.dataset.name);}});
 }
 $('#search-input').addEventListener('input',e=>renderSearch(e.target.value));
@@ -292,17 +486,80 @@ $('#save-profile').onclick=()=>{const n=$('#edit-name').value.trim()||'Carlos Me
 $('#new-address').onclick=()=>toast('New address form - demo');
 $('#show-pass').onclick=()=>toast('Socio GAME pass #ES-849201 - 2,450 pts');
 $('#tradein-btn').onclick=()=>toast('Trade-in estimate: up to 35.00 for recent PS5 titles');
-$('#filters-btn').onclick=()=>toast('Filters: platform chips above, Under 60 active');
-$('#remove-price').onclick=e=>{e.stopPropagation();$('#price-chip').style.display='none';toast('Price filter removed');};
-let sortMode=0;
-$('#sort-btn').onclick=()=>{sortMode=(sortMode+1)%3;
- const labels=['Best sellers','Price: low to high','Price: high to low'];
- $('#sort-btn').textContent='⇅ '+labels[sortMode];
- const grid=$('#catalog-grid'),cards=[...grid.children];
- cards.sort((a,b)=>{const pa=parseFloat(a.querySelector('.price').textContent.slice(1)),
-  pb=parseFloat(b.querySelector('.price').textContent.slice(1));
-  return sortMode===1?pa-pb:sortMode===2?pb-pa:0;});
- cards.forEach(c=>grid.appendChild(c));toast('Sorted by '+labels[sortMode].toLowerCase());};
+/* --- filters panel: draft, apply, clear, accessible dialog --- */
+let draftFilters=null,draftSort='best';
+function buildFilterOptions(){
+ Object.entries(FILTER_GROUPS).forEach(([group,opts])=>{
+  const box=document.querySelector(`.filter-opts[data-group="${group}"]`);
+  box.innerHTML=opts.map(([value,label])=>
+   `<button type="button" class="filter-opt" data-group="${group}" data-value="${value}" aria-pressed="false"><span class="checkbox" aria-hidden="true"></span><span>${label}</span></button>`).join('');});
+ const sortBox=document.querySelector('.filter-opts[data-group="sort"]');
+ sortBox.innerHTML=SORTS.map(([value,label])=>
+  `<button type="button" class="filter-opt" role="radio" data-group="sort" data-value="${value}" aria-checked="false"><span class="radio-dot" aria-hidden="true"></span><span>${label}</span></button>`).join('');
+ $$('.filter-opt').forEach(b=>b.onclick=()=>{
+  if(b.dataset.group==='sort'){draftSort=b.dataset.value;}
+  else{const set=draftFilters[b.dataset.group];
+   if(set.has(b.dataset.value))set.delete(b.dataset.value);else set.add(b.dataset.value);
+   normalizeFilters(draftFilters);}
+  syncDraftUI();});
+}
+function syncDraftUI(){
+ $$('.filter-opt').forEach(b=>{
+  const on=b.dataset.group==='sort'?draftSort===b.dataset.value:draftFilters[b.dataset.group].has(b.dataset.value);
+  b.classList.toggle('sel',on);
+  if(b.dataset.group==='sort'){b.setAttribute('aria-checked',on);
+   b.querySelector('.radio-dot').classList.toggle('on',on);}
+  else{b.setAttribute('aria-pressed',on);
+   b.querySelector('.checkbox').classList.toggle('on',on);}});
+ const n=filteredGames(draftFilters,draftSort).length;
+ $('#filter-apply').textContent='Show '+n+(n===1?' result':' results');
+}
+let filterReturnFocus=null;
+function openFilters(){
+ draftFilters=cloneFilters(appliedFilters);draftSort=catalogSort;
+ filterReturnFocus=$('#filters-btn');
+ syncDraftUI();
+ $('#filter-scrim').hidden=false;
+ requestAnimationFrame(()=>$('#filter-scrim').classList.add('show'));
+ const panel=$('#filter-panel');
+ panel.classList.add('open');panel.setAttribute('aria-hidden','false');panel.removeAttribute('inert');
+ $('#filters-btn').setAttribute('aria-expanded','true');
+ setTimeout(()=>$('#filter-close').focus(),60);
+}
+function closeFilters(returnFocus=true){
+ const panel=$('#filter-panel');
+ if(!panel.classList.contains('open'))return;
+ panel.classList.remove('open');panel.setAttribute('aria-hidden','true');panel.setAttribute('inert','');
+ $('#filters-btn').setAttribute('aria-expanded','false');
+ const sc=$('#filter-scrim');sc.classList.remove('show');setTimeout(()=>sc.hidden=true,300);
+ if(returnFocus&&filterReturnFocus)filterReturnFocus.focus();
+}
+buildFilterOptions();
+$('#filters-btn').onclick=openFilters;
+$('#filter-close').onclick=()=>closeFilters();
+$('#filter-scrim').onclick=()=>closeFilters();
+$('#filter-clear').onclick=()=>{
+ draftFilters={platforms:new Set(),status:new Set(),prices:new Set(),genres:new Set()};
+ syncDraftUI();};
+$('#filter-apply').onclick=()=>{
+ appliedFilters=normalizeFilters(cloneFilters(draftFilters));
+ catalogSort=draftSort;
+ renderCatalog();closeFilters();
+ const n=filteredGames(appliedFilters,catalogSort).length;
+ toast(n+(n===1?' game':' games')+' shown');};
+document.addEventListener('keydown',e=>{
+ const panel=$('#filter-panel');
+ if(!panel.classList.contains('open'))return;
+ if(e.key==='Escape'){e.preventDefault();closeFilters();return;}
+ if(e.key==='Tab'){
+  const f=[...panel.querySelectorAll('button:not([disabled])')].filter(el=>el.offsetParent!==null);
+  if(!f.length)return;const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+$('#sort-btn').onclick=()=>{
+ const order=['best','low','high'];
+ catalogSort=order[(order.indexOf(catalogSort)+1)%order.length];
+ renderCatalog();toast('Sorted by '+sortLabel(catalogSort).toLowerCase());};
 $$('.qr').forEach(q=>q.onclick=()=>toast('Scan in store to use your Socio GAME pass'));
 
 /* accessibility init: decorative icons, radio groups, pressed states */
