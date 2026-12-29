@@ -582,3 +582,38 @@ if(photoBtn&&photoInput){photoBtn.onclick=()=>photoInput.click();
   const url=URL.createObjectURL(f);
   document.querySelectorAll('.edit-avatar img,.profile img').forEach(im=>im.src=url);
   toast('Profile photo updated');};}
+
+/* onboarding: 3 steps, preferences saved */
+(function(){
+ let step=1;const total=3;
+ const dots=[...document.querySelectorAll('#ob-dots i')];
+ const next=document.querySelector('#ob-next'),back=document.querySelector('#ob-back'),skip=document.querySelector('#ob-skip'),live=document.querySelector('#ob-live');
+ function selected(sel){return [...document.querySelectorAll(sel+' .sel')].map(b=>b.dataset.value)}
+ function save(){
+  const prefs={platforms:selected('#ob-platforms'),localStock:document.querySelector('#ob-stock').classList.contains('sel'),genres:selected('#ob-genres'),store:selected('#ob-store')[0]||'',alerts:selected('#ob-alerts'),done:true};
+  try{localStorage.setItem('game-onboarding',JSON.stringify(prefs))}catch(e){}
+  return prefs;
+ }
+ function show(n){
+  step=Math.min(total,Math.max(1,n));
+  document.querySelectorAll('.ob-step').forEach(s=>s.hidden=+s.dataset.step!==step);
+  dots.forEach((d,i)=>d.classList.toggle('on',i===step-1));
+  document.querySelector('#ob-dots').setAttribute('aria-label','Step '+step+' of '+total);
+  back.hidden=step===1;
+  next.innerHTML=step===total?'Start exploring GAME <span aria-hidden="true">→</span>':'Continue <span aria-hidden="true">→</span>';
+  live.textContent='Step '+step+' of '+total;
+  document.querySelector('.views').scrollTop=0;
+ }
+ document.querySelectorAll('#ob-platforms .plat,#ob-genres .plat').forEach(b=>b.onclick=()=>{
+  b.classList.toggle('sel');b.setAttribute('aria-pressed',b.classList.contains('sel'));save();});
+ document.querySelectorAll('#ob-store .plat').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#ob-store .plat').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});
+  b.classList.add('sel');b.setAttribute('aria-checked','true');save();});
+ document.querySelectorAll('#ob-stock,.ob-alert').forEach(b=>b.onclick=()=>{
+  b.classList.toggle('sel');const on=b.classList.contains('sel');
+  b.setAttribute('aria-pressed',on);b.querySelector('.checkbox').classList.toggle('on',on);save();});
+ next.onclick=()=>{save();if(step<total)show(step+1);else go('home')};
+ back.onclick=()=>show(step-1);
+ skip.onclick=()=>{save();go('home')};
+ show(1);
+})();

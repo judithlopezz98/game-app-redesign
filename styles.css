@@ -410,3 +410,9 @@ button.cam{border:0;cursor:pointer;padding:0}
 }
 /* tab bar fixed at the bottom of the 390x844 screen, never scrolls away */
 .tabbar{flex:none;position:relative;z-index:50}
+
+/* onboarding 3 steps */
+.ob-step[hidden]{display:none}.ob-actions{display:flex;gap:12px;margin-top:20px}.ob-actions .cta{margin-top:0;flex:1}.ob-actions .ob-back{flex:0 0 104px}.ob-note{margin-top:18px;font-size:14px}.ob-alert{margin:0 0 12px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.view[data-view=onboarding] .stockrow{margin-bottom:0}
+.ob-step[data-step="2"] .ob-hero,.ob-step[data-step="3"] .ob-hero{height:150px}
+.ob-step[data-step="3"] .ob-title{margin-top:16px}

@@ -36,19 +36,53 @@
 </defs></svg>
 <main class="views">
 <section class="view active" data-view="onboarding" aria-label="Welcome" tabindex="-1">
- <div class="toprow"><div class="brand">GAME <span class="es">ES</span></div><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div><button class="linkbtn" data-go="home">Skip</button></div>
- <img class="ob-hero" src="assets/onboarding-hero.jpg" alt="Controller and handheld console">
- <h1 class="ob-title">Play more, pay<br>less across Spain.</h1>
- <p class="muted">Pick your platforms to personalize pre-owned deals, local store stock, and Socio GAME rewards.</p>
- <h3 class="lbl">Your platforms</h3>
- <div class="plat-grid">
-  <button class="plat sel" aria-pressed="true"><svg><use href="#i-pad"/></svg>PS5<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
-  <button class="plat sel" aria-pressed="true"><svg><use href="#i-dpad"/></svg>Switch 2<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
-  <button class="plat" aria-pressed="false"><svg><use href="#i-pad"/></svg>Xbox<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
-  <button class="plat" aria-pressed="false"><svg><use href="#i-laptop"/></svg>PC Gaming<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+ <div class="toprow"><div class="brand">GAME <span class="es">ES</span></div><div class="dots" id="ob-dots" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div><button class="linkbtn" id="ob-skip">Skip</button></div>
+ <div class="ob-step" data-step="1">
+  <img class="ob-hero" src="assets/onboarding-hero.jpg" alt="Controller and handheld console">
+  <h1 class="ob-title">Play more, pay<br>less across Spain.</h1>
+  <p class="muted">Pick your platforms to personalize pre-owned deals, local store stock, and Socio GAME rewards.</p>
+  <h3 class="lbl">Your platforms</h3>
+  <div class="plat-grid" id="ob-platforms">
+   <button class="plat sel" aria-pressed="true" data-value="PS5"><svg aria-hidden="true"><use href="#i-pad"/></svg>PS5<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+   <button class="plat sel" aria-pressed="true" data-value="Switch 2"><svg aria-hidden="true"><use href="#i-dpad"/></svg>Switch 2<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+   <button class="plat" aria-pressed="false" data-value="Xbox"><svg aria-hidden="true"><use href="#i-pad"/></svg>Xbox<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+   <button class="plat" aria-pressed="false" data-value="PC Gaming"><svg aria-hidden="true"><use href="#i-laptop"/></svg>PC Gaming<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+  </div>
+  <button class="stockrow sel" id="ob-stock" aria-pressed="true"><svg class="pink" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Enable local store stock</b><small>Instant 2h Click &amp; Collect alerts</small></span><span class="checkbox on" aria-hidden="true"></span></button>
  </div>
- <button class="stockrow sel" aria-pressed="true"><svg class="pink"><use href="#i-pin"/></svg><span><b>Enable local store stock</b><small>Instant 2h Click &amp; Collect alerts</small></span><span class="checkbox on" aria-hidden="true"></span></button>
- <button class="cta" data-go="home">Start exploring GAME <span aria-hidden="true">→</span></button>
+ <div class="ob-step" data-step="2" hidden>
+  <img class="ob-hero" src="assets/elden-hero-official.jpg" alt="Elden Ring artwork">
+  <h1 class="ob-title">What do you<br>love to play?</h1>
+  <p class="muted">Pick your favourite genres and we will surface new releases, pre-owned gems and price drops you actually care about.</p>
+  <h3 class="lbl">Your favourite genres</h3>
+  <div class="plat-grid" id="ob-genres">
+   <button class="plat sel" aria-pressed="true" data-value="RPG"><svg aria-hidden="true"><use href="#i-star"/></svg>RPG<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+   <button class="plat sel" aria-pressed="true" data-value="Action-adventure"><svg aria-hidden="true"><use href="#i-target"/></svg>Action<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+   <button class="plat" aria-pressed="false" data-value="Racing"><svg aria-hidden="true"><use href="#i-clock"/></svg>Racing<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+   <button class="plat" aria-pressed="false" data-value="Sports"><svg aria-hidden="true"><use href="#i-tag"/></svg>Sports<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+   <button class="plat" aria-pressed="false" data-value="Platformer"><svg aria-hidden="true"><use href="#i-dpad"/></svg>Platformer<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+   <button class="plat" aria-pressed="false" data-value="Horror"><svg aria-hidden="true"><use href="#i-moon"/></svg>Horror<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+  </div>
+  <p class="muted ob-note">You can change these anytime in your account.</p>
+ </div>
+ <div class="ob-step" data-step="3" hidden>
+  <img class="ob-hero" src="assets/switch2-official.jpg" alt="Nintendo Switch 2 console">
+  <h1 class="ob-title">Never miss<br>a drop.</h1>
+  <p class="muted">Choose your favourite store and the alerts you want. We only ping you when it matters.</p>
+  <h3 class="lbl">Your favourite store</h3>
+  <div class="plat-grid" id="ob-store" role="radiogroup" aria-label="Your favourite store">
+   <button class="plat sel" role="radio" aria-checked="true" data-value="GAME Madrid Callao"><svg aria-hidden="true"><use href="#i-store"/></svg>Madrid Callao<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+   <button class="plat" role="radio" aria-checked="false" data-value="GAME Barcelona"><svg aria-hidden="true"><use href="#i-store"/></svg>Barcelona<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+  </div>
+  <h3 class="lbl">Alerts</h3>
+  <div id="ob-alerts">
+   <button class="stockrow sel ob-alert" aria-pressed="true" data-value="restock"><svg class="pink" aria-hidden="true"><use href="#i-bell"/></svg><span><b>Restock alerts</b><small>When sold-out games come back</small></span><span class="checkbox on" aria-hidden="true"></span></button>
+   <button class="stockrow sel ob-alert" aria-pressed="true" data-value="price-drops"><svg class="pink" aria-hidden="true"><use href="#i-tag"/></svg><span><b>Price drops</b><small>Pre-owned deals in your genres</small></span><span class="checkbox on" aria-hidden="true"></span></button>
+   <button class="stockrow ob-alert" aria-pressed="false" data-value="preorders"><svg class="pink" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Pre-order reminders</b><small>Launch day pickup and delivery</small></span><span class="checkbox" aria-hidden="true"></span></button>
+  </div>
+ </div>
+ <p class="sr-only" id="ob-live" aria-live="polite"></p>
+ <div class="ob-actions"><button class="cta ghost ob-back" id="ob-back" hidden>Back</button><button class="cta" id="ob-next">Continue <span aria-hidden="true">→</span></button></div>
 </section>
 
 <section class="view" data-view="home" aria-label="Home" tabindex="-1">
