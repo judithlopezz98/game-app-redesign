@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAME App Redesign 2027 · Prototype</title>
+<meta name="description" content="Navigable prototype of the GAME Spain app redesign, 2021 vs 2027. Personal concept by Judith Lopez.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone" role="application" aria-label="GAME app prototype">
+    <header class="appbar">
+      <button class="icon-btn back" id="backBtn" aria-label="Back" hidden>←</button>
+      <div class="brand" id="brand">GAME <span class="es">ES</span></div>
+      <div class="appbar-actions">
+        <button class="store-pill" data-go="stores">🏪 Madrid Callao</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme">🌙</button>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+    <nav class="tabbar" aria-label="Main">
+      <button data-tab="home" class="tab active"><span>⌂</span>Home</button>
+      <button data-tab="catalog" class="tab"><span>🎮</span>Catalog</button>
+      <button data-tab="search" class="tab"><span>⌕</span>Search</button>
+      <button data-tab="cart" class="tab"><span class="cart-ico">🛍<em id="cartCount" hidden>0</em></span>Cart</button>
+      <button data-tab="account" class="tab"><span>👤</span>Account</button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <p class="stage-note">GAME App Redesign · 2021 vs 2027 · Personal concept prototype by <a href="https://judithlopezportfolio.framer.website/work/game-app-redesign-2027">Judith Lopez</a>. Not affiliated with GAME.</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
