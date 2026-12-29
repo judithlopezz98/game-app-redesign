@@ -7,7 +7,7 @@ const games=[
  {id:'cyber',name:'Cyberpunk<br>2077 Ultimate',meta:'PS5 - Xbox - PC',catMeta:'PS5 - Winter drop',price:39.99,img:'assets/cyberpunk.jpg',badge:'-30%',plat:'PS5',pre:true,view:'detail'},
  {id:'witcher',name:'The Witcher IV:<br>Polaris',meta:'PS5 - Pre-order',catMeta:'PS5 - 14 Nov 2027',price:79.99,img:'assets/witcher.jpg',badge:'PRE-ORDER',plat:'PS5',view:'preorder'},
  {id:'switch2',name:'Nintendo Switch 2<br>Mario Kart Bundle',meta:'Switch 2 - Sold out',catMeta:'Switch 2 - Sold out',price:469.99,img:'assets/switch2.jpg',badge:'SOLD OUT',plat:'Switch 2',view:'outofstock'},
- {id:'mariokart',name:'Mario Kart World',meta:'Switch 2 - In stock',catMeta:'Switch 2 - In stock Callao',price:69.99,img:'assets/mariokart-v2.jpg',plat:'Switch 2',view:'detail'},
+ {id:'mariokart',name:'Mario Kart World',meta:'Switch 2 - In stock',catMeta:'Switch 2 - In stock Callao',price:69.99,img:'assets/mariokart-v3.jpg',plat:'Switch 2',view:'detail'},
  {id:'kart',name:'Hyper Kart Galaxy',meta:'Switch 2 • New & Pre-owned',catMeta:'Switch 2 • New & Pre-owned',price:54.99,img:'assets/kart-v2.jpg',plat:'Switch 2',pre:true},
  {id:'spiderman2',name:"Marvel's<br>Spider-Man 2",meta:'PS5 • New Release',catMeta:'PS5 • In stock Callao',price:69.99,img:'assets/spiderman2.jpg',badge:'NEW',plat:'PS5',view:'detail'},
  {id:'granturismo7',name:'Gran Turismo 7',meta:'PS5 • Pre-owned €34.95',catMeta:'PS5 • Pre-owned, tested',price:34.95,img:'assets/granturismo7.jpg',badge:'PRE-OWNED',brown:true,plat:'PS5',pre:true,view:'detail'},
