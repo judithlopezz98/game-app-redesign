@@ -3,7 +3,7 @@ const games=[
  {id:'elden',name:'Elden Ring:<br>Shadow Edition',meta:'PS5 • Pre-owned €34.95',catMeta:'PS5 • Pre-owned €34.95',price:49.99,img:'assets/elden.jpg',badge:'-20%',plat:'PS5',pre:true,view:'detail'},
  {id:'astro',name:'Astro Bot:<br>Cosmic Tour',meta:'PS5 • Tested &<br>Guaranteed',catMeta:'PS5 • In stock Callao',price:44.95,img:'assets/astro.jpg',badge:'PRE-OWNED',brown:true,plat:'PS5',pre:true},
  {id:'fc27',name:'EA Sports FC 27',meta:'PS5 • Pre-owned €39.95',catMeta:'PS5 • Pre-owned €39.95',price:59.99,img:'assets/fc27.jpg',badge:'-25%',plat:'PS5',pre:true},
- {id:'ghost',name:'Ghost of Yōtei',meta:'PS5 • New Release',catMeta:'PS5 • New Release',price:74.99,img:'assets/ghost.jpg',plat:'PS5'},
+ {id:'ghost',name:'Ghost of Yōtei',meta:'PS5 • New Release',catMeta:'PS5 • New Release',price:74.99,img:'assets/ghost-v2.jpg',plat:'PS5'},
  {id:'cyber',name:'Cyberpunk<br>2077 Ultimate',meta:'PS5 - Xbox - PC',catMeta:'PS5 - Winter drop',price:39.99,img:'assets/cyberpunk.jpg',badge:'-30%',plat:'PS5',pre:true,view:'detail'},
  {id:'witcher',name:'The Witcher IV:<br>Polaris',meta:'PS5 - Pre-order',catMeta:'PS5 - 14 Nov 2027',price:79.99,img:'assets/witcher.jpg',badge:'PRE-ORDER',plat:'PS5',view:'preorder'},
  {id:'switch2',name:'Nintendo Switch 2<br>Mario Kart Bundle',meta:'Switch 2 - Sold out',catMeta:'Switch 2 - Sold out',price:469.99,img:'assets/switch2.jpg',badge:'SOLD OUT',plat:'Switch 2',view:'outofstock'},
@@ -72,7 +72,7 @@ $$('#filters .chip[data-filter]').forEach(c=>c.onclick=()=>{
  renderCatalog(c.dataset.filter);bindDynamic();});
 $$('.plat,.stockrow').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');b.setAttribute('aria-pressed',b.classList.contains('sel'));
  const cb=b.querySelector('.checkbox');if(cb)cb.classList.toggle('on',b.classList.contains('sel'));
- const t=b.querySelector('.tick');if(t)t.style.display=b.classList.contains('sel')?'':'none';});
+});
 $$('.option:not(.wide)').forEach(b=>b.onclick=()=>{
  b.parentElement.querySelectorAll('.option').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});
  b.classList.add('sel');b.setAttribute('aria-checked','true');});
