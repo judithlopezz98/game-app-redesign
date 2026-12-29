@@ -583,9 +583,9 @@ if(photoBtn&&photoInput){photoBtn.onclick=()=>photoInput.click();
   document.querySelectorAll('.edit-avatar img,.profile img').forEach(im=>im.src=url);
   toast('Profile photo updated');};}
 
-/* onboarding: 3 steps, preferences saved */
+/* onboarding: 4 steps, one thing per step, preferences saved */
 (function(){
- let step=1;const total=3;
+ let step=1;const total=4;
  const dots=[...document.querySelectorAll('#ob-dots i')];
  const next=document.querySelector('#ob-next'),back=document.querySelector('#ob-back'),skip=document.querySelector('#ob-skip'),live=document.querySelector('#ob-live');
  const storeInput=document.querySelector('#ob-store-input'),storeResults=document.querySelector('#ob-store'),storeHint=document.querySelector('#ob-store-hint'),locateBtn=document.querySelector('#ob-locate');
@@ -629,7 +629,7 @@ if(photoBtn&&photoInput){photoBtn.onclick=()=>photoInput.click();
   const q=norm(storeInput.value.trim());
   let list=stores.filter(s=>!q||norm(s.name+' '+s.city+' '+s.area+' '+s.postcode).includes(q));
   if(userPos)list=list.map(s=>({...s,dist:distanceKm(userPos,s)})).sort((a,b)=>a.dist-b.dist);
-  else if(!q)list=list.slice(0,3);
+  else if(!q)list=list.slice(0,4);
   if(!list.length){
    storeResults.innerHTML='<p class="ob-store-empty">No stores match that search. Try another city or postcode.</p>';
    storeHint.textContent='No stores found';

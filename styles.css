@@ -411,13 +411,11 @@ button.cam{border:0;cursor:pointer;padding:0}
 /* tab bar fixed at the bottom of the 390x844 screen, never scrolls away */
 .tabbar{flex:none;position:relative;z-index:50}
 
-/* onboarding 3 steps */
+/* onboarding 4 steps, one thing per step */
 .ob-step[hidden]{display:none}.ob-actions{display:flex;gap:12px;margin-top:16px}.ob-actions .cta{margin-top:0;flex:1}.ob-actions .ob-back{flex:0 0 104px}.ob-note{margin-top:18px;font-size:14px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .view[data-view=onboarding] .stockrow{margin-bottom:0}
-.ob-step[data-step="2"] .ob-hero{height:150px}
-.ob-step[data-step="3"] .ob-hero{height:92px}
-.ob-step[data-step="3"] .ob-title{margin:14px 0 6px;font-size:30px}
-.ob-step[data-step="3"] .lbl{margin:13px 0 9px}
+.ob-step[data-step="2"] .ob-hero,.ob-step[data-step="4"] .ob-hero{height:150px}
+.ob-step[data-step="3"] .ob-hero{height:136px}
 /* store search: hundreds of stores, search + location instead of a fixed selector */
 .ob-store-search{display:flex;gap:10px;align-items:stretch}
 .ob-searchbar{flex:1;min-width:0;margin-top:0;padding:0 14px;min-height:52px}
@@ -428,7 +426,7 @@ button.cam{border:0;cursor:pointer;padding:0}
 .ob-locate[aria-busy="true"]{opacity:.65}
 .screen.light .ob-locate{background:#f9e2eb;border-color:transparent;color:#8a044f}
 .ob-store-hint{color:var(--muted);font-size:13px;line-height:1.35;margin:9px 2px 8px;min-height:18px}
-.ob-store-results{display:grid;gap:8px;max-height:116px;overflow-y:auto;scrollbar-width:none;padding:1px}
+.ob-store-results{display:grid;gap:10px;max-height:246px;overflow-y:auto;scrollbar-width:none;padding:1px}
 .ob-store-results::-webkit-scrollbar{display:none}
 .ob-store{display:flex;align-items:center;gap:11px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;min-height:54px;text-align:left}
 .ob-store>svg:first-child{width:21px;height:21px;color:var(--pink);flex:none}
@@ -444,6 +442,6 @@ button.cam{border:0;cursor:pointer;padding:0}
 .screen.light .ob-store.sel{background:#ffe8f1;border:1.5px solid #ab0580}
 .screen.light .ob-store small,.screen.light .ob-store .dist,.screen.light .ob-store-hint{color:#654653}
 .screen.light .ob-store-empty{background:#fff0f5;border-color:#e8a9c8;color:#654653}
-/* alerts: clear spacing between each row */
-#ob-alerts{display:grid;gap:14px}
-#ob-alerts .ob-alert{margin:0;padding:12px 16px;min-height:58px}
+/* alerts on their own step: generous spacing between each row */
+#ob-alerts{display:grid;gap:18px}
+#ob-alerts .ob-alert{margin:0;padding:16px;min-height:72px}

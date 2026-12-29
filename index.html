@@ -36,7 +36,7 @@
 </defs></svg>
 <main class="views">
 <section class="view active" data-view="onboarding" aria-label="Welcome" tabindex="-1">
- <div class="toprow"><div class="brand">GAME <span class="es">ES</span></div><div class="dots" id="ob-dots" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div><button class="linkbtn" id="ob-skip">Skip</button></div>
+ <div class="toprow"><div class="brand">GAME <span class="es">ES</span></div><div class="dots" id="ob-dots" role="img" aria-label="Step 1 of 4"><i class="on"></i><i></i><i></i><i></i></div><button class="linkbtn" id="ob-skip">Skip</button></div>
  <div class="ob-step" data-step="1">
   <img class="ob-hero" src="assets/onboarding-hero.jpg" alt="Controller and handheld console">
   <h1 class="ob-title">Play more, pay<br>less across Spain.</h1>
@@ -67,8 +67,8 @@
  </div>
  <div class="ob-step" data-step="3" hidden>
   <img class="ob-hero" src="assets/switch2-official.jpg" alt="Nintendo Switch 2 console">
-  <h1 class="ob-title">Never miss<br>a drop.</h1>
-  <p class="muted">Find your favourite store among hundreds across Spain, then pick your alerts.</p>
+  <h1 class="ob-title">Your store,<br>your stock.</h1>
+  <p class="muted">Find your favourite store among hundreds across Spain for local stock and Click &amp; Collect.</p>
   <h3 class="lbl" id="ob-store-lbl">Your favourite store</h3>
   <div class="ob-store-search">
    <label class="searchbar ob-searchbar"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="ob-store-input" type="search" placeholder="City, postcode or store" aria-labelledby="ob-store-lbl" autocomplete="off"></label>
@@ -76,12 +76,18 @@
   </div>
   <p class="ob-store-hint" id="ob-store-hint" aria-live="polite">Suggested stores near Madrid Centro</p>
   <div class="ob-store-results" id="ob-store" role="radiogroup" aria-label="Your favourite store"></div>
+ </div>
+ <div class="ob-step" data-step="4" hidden>
+  <img class="ob-hero" src="assets/witcher-official.jpg" alt="The Witcher IV artwork">
+  <h1 class="ob-title">Never miss<br>a drop.</h1>
+  <p class="muted">Pick the alerts you want and we will only ping you when something you care about changes.</p>
   <h3 class="lbl">Alerts</h3>
   <div id="ob-alerts">
    <button class="stockrow sel ob-alert" aria-pressed="true" data-value="restock"><svg class="pink" aria-hidden="true"><use href="#i-bell"/></svg><span><b>Restock alerts</b><small>When sold-out games come back</small></span><span class="checkbox on" aria-hidden="true"></span></button>
    <button class="stockrow sel ob-alert" aria-pressed="true" data-value="price-drops"><svg class="pink" aria-hidden="true"><use href="#i-tag"/></svg><span><b>Price drops</b><small>Pre-owned deals in your genres</small></span><span class="checkbox on" aria-hidden="true"></span></button>
    <button class="stockrow ob-alert" aria-pressed="false" data-value="preorders"><svg class="pink" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Pre-order reminders</b><small>Launch day pickup and delivery</small></span><span class="checkbox" aria-hidden="true"></span></button>
   </div>
+  <p class="muted ob-note">You can change these anytime in your account.</p>
  </div>
  <p class="sr-only" id="ob-live" aria-live="polite"></p>
  <div class="ob-actions"><button class="cta ghost ob-back" id="ob-back" hidden>Back</button><button class="cta" id="ob-next">Continue <span aria-hidden="true">→</span></button></div>
