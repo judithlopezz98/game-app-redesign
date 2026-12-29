@@ -301,3 +301,45 @@ button:active{transform:scale(.965)}
 .result .act.ghostb{background:var(--card2);color:var(--muted)}
 .screen.light .result .act.ghostb{background:#f9e2eb;color:#7a5c68}
 #recent-chips .chip svg{width:15px;height:15px;color:var(--muted)}
+
+/* --- accessibility + light contrast (Judith, 29 Dec 2026) --- */
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:8px}
+.screen.light :focus-visible{outline-color:#8a044f}
+.view:focus{outline:none}
+.bellbtn,.round,.addbtn{width:44px;height:44px;min-width:44px;min-height:44px}
+.tabbar button{min-height:48px}
+.linkbtn,.sort{min-height:44px;display:inline-flex;align-items:center}
+.chip{min-height:44px}
+.qty button{min-width:36px;min-height:36px}
+.trash{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+#remove-price{min-width:32px;min-height:32px}
+#search-clear{min-width:44px;min-height:44px}
+.theme-toggle{color:var(--pink)}
+.screen.light{--muted:#654653;--pink:#8a044f;--green:#0f5a30}
+.screen.light .muted,.screen.light .game p,.screen.light .result p,.screen.light .hero-copy p,
+.screen.light .option small,.screen.light .alert-head small,.screen.light .alert-row small,
+.screen.light .row-card small,.screen.light .status-row small,.screen.light .confirm-item small,
+.screen.light .notif small,.screen.light .promo small,.screen.light .count{color:#654653}
+.screen.light .searchbar input::placeholder,.screen.light .field-lbl input::placeholder,
+.screen.light .field-lbl textarea::placeholder{color:#654653;opacity:1}
+.screen.light .price s{color:#654653}
+.screen.light .tabbar button{color:#5f4250}
+.screen.light .tabbar button.active{color:#8a044f}
+.screen.light .badge-grey{background:#f3e2ea;color:#5f4250}
+.screen.light .badge-brown{background:#7a4d0a;color:#fff3d6}
+.screen.light .result .pre{color:#7a4d0a}
+.screen.light .result .out{color:#a93226}
+.screen.light .salmon{color:#a93226}
+.screen.light .fine{color:#654653}
+.screen.light .fine.demo{color:#654653}
+.screen.light .kicker{color:#8a044f}
+.screen.light .steps span{color:#654653}
+.screen.light .steps span.on{color:#8a044f}
+.screen.light .result .act.ghostb{color:#5f4250}
+.screen.light .chip{color:#241419}
+.screen.light .chip.sel{color:#fff}
+.screen.light .sort{color:#5f4250}
+.screen.light .theme-toggle{color:#8a044f}
+.fine.demo{color:#c9b3bc}
+.result .out{color:#ff9d8a}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

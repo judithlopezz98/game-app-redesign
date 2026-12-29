@@ -11,11 +11,11 @@ const games=[
  {id:'kart',name:'Hyper Kart Galaxy',meta:'Switch 2 • New & Pre-owned',catMeta:'Switch 2 • New & Pre-owned',price:54.99,img:'assets/kart.jpg',plat:'Switch 2',pre:true},
 ];
 const money=n=>'€'+n.toFixed(2);
-function card(g,cat){return `<article class="game" data-open="${g.view||''}">
- <div class="art"><img src="${g.img}" alt="${g.name.replace(/<br>/g,' ')} artwork">${g.badge?`<span class="${g.brown?'badge-brown':'badge-mag'}">${g.badge}</span>`:''}</div>
+function card(g,cat){return `<article class="game" data-open="${g.view||''}" ${g.view?`role="button" tabindex="0" aria-label="${g.name.replace(/<br>/g,' ')}, view details"`:``}>
+ <div class="art"><img src="${g.img}" alt="${g.name.replace(/<br>/g,' ')} cover artwork">${g.badge?`<span class="${g.brown?'badge-brown':'badge-mag'}">${g.badge}</span>`:''}</div>
  <h3>${g.name}</h3><p>${cat?g.catMeta:g.meta}</p>
  <div class="buyrow"><span class="price">${money(g.price)}</span>
- <button class="addbtn" data-add aria-label="Add to cart"><svg><use href="#i-bag"/></svg></button></div></article>`}
+ <button class="addbtn" data-add aria-label="Add ${g.name.replace(/<br>/g,' ')} to cart"><svg><use href="#i-bag"/></svg></button></div></article>`}
 $('#home-grid').innerHTML=games.slice(0,4).map(g=>card(g)).join('');
 function renderCatalog(f='PS5'){
  const list=games.slice(0,5).filter(g=>f==='Pre-owned'?g.pre:g.plat===f);
@@ -24,8 +24,8 @@ function renderCatalog(f='PS5'){
 }
 const head=`<div class="headrow"><div class="brand">GAME <span class="es">ES</span></div>
 <button class="store-pill" data-go="stores"><svg><use href="#i-store"/></svg>Madrid Callao</button>
-<button class="bellbtn" aria-label="Notifications"><svg><use href="#i-bell"/></svg><em class="bell-badge-n">3</em></button></div>
-<label class="searchbar"><svg><use href="#i-search"/></svg><input class="head-search" placeholder="Search PS5, Switch 2, pre-owned..." aria-label="Search games"><span class="qr"><svg><use href="#i-qr"/></svg></span></label>`;
+<button class="bellbtn" aria-label="Notifications, 3 unread" aria-haspopup="dialog" aria-expanded="false"><svg><use href="#i-bell"/></svg><em class="bell-badge-n">3</em></button></div>
+<label class="searchbar"><svg><use href="#i-search"/></svg><input class="head-search" placeholder="Search PS5, Switch 2, pre-owned..." aria-label="Search games"><button type="button" class="qr" aria-label="Scan QR code in store"><svg aria-hidden="true"><use href="#i-qr"/></svg></button></label>`;
 $$('.apphead').forEach(h=>h.innerHTML=head);
 
 let cart=[{...games[0],name:'Elden Ring: Shadow Edition',meta:'PS5 • Brand New',qty:1},
@@ -38,59 +38,65 @@ function renderCart(){
  $('#cart-count-label').textContent=n+(n===1?' item':' items');
  $('#subtotal').textContent=money(sub);$('#total').textContent=money(total);
  $('#checkout-btn').textContent='Proceed to checkout - '+money(total);
- $('#cart-items').innerHTML=cart.map((i,x)=>`<div class="cart-item"><img src="${i.img}" alt="">
+ $('#cart-items').innerHTML=cart.map((i,x)=>`<div class="cart-item"><img src="${i.img}" alt="${i.name} cover artwork">
   <div class="info"><h3>${i.name}</h3><p class="meta">${i.preBadge?'<span class="badge-brown">PRE-OWNED</span>':''}${i.meta}</p>
-  <span class="qty"><button data-qty="${x},-1" aria-label="Decrease">−</button>${i.qty}<button data-qty="${x},1" aria-label="Increase">+</button></span></div>
-  <div class="right"><button class="trash" data-del="${x}" aria-label="Remove"><svg><use href="#i-trash"/></svg></button>
+  <span class="qty" role="group" aria-label="Quantity for ${i.name}"><button data-qty="${x},-1" aria-label="Decrease quantity of ${i.name}">−</button>${i.qty}<button data-qty="${x},1" aria-label="Increase quantity of ${i.name}">+</button></span></div>
+  <div class="right"><button class="trash" data-del="${x}" aria-label="Remove ${i.name} from cart"><svg><use href="#i-trash"/></svg></button>
   <span class="price">${money(i.price*i.qty)}</span></div></div>`).join('')||'<p class="muted" style="margin-top:18px">Your cart is empty.</p>';
  $$('[data-qty]').forEach(b=>b.onclick=()=>{const[x,d]=b.dataset.qty.split(',').map(Number);
    cart[x].qty+=d;if(cart[x].qty<1)cart.splice(x,1);renderCart()});
  $$('[data-del]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.del,1);renderCart()});
 }
 const tabFor={home:'home',catalog:'catalog',cart:'cart',account:'account',detail:'catalog',preorder:'catalog',outofstock:'catalog',checkout:'cart',stores:'home',search:'catalog',edit:'account',shipping:'cart',confirmation:'cart'};
-function go(v){
+let currentView='onboarding';
+function go(v,focus=true){
+ currentView=v;
  $$('.view').forEach(s=>s.classList.toggle('active',s.dataset.view===v));
  $('#tabbar').style.display=v==='onboarding'?'none':'flex';
- $$('#tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.go===tabFor[v]));
+ $$('#tabbar button').forEach(b=>{const on=b.dataset.go===tabFor[v];b.classList.toggle('active',on);
+  if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  $('.views').scrollTop=0;
+ if(focus){const s=document.querySelector(`[data-view="${v}"]`);if(s)s.focus({preventScroll:true});}
 }
 function bindDynamic(){
  $$('[data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.go)});
- $$('[data-open]').forEach(c=>c.onclick=()=>{if(c.dataset.open)go(c.dataset.open)});
+ $$('[data-open]').forEach(c=>{c.onclick=()=>{if(c.dataset.open)go(c.dataset.open)};
+  c.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&c.dataset.open){e.preventDefault();go(c.dataset.open)}}});
  $$('[data-add]').forEach(b=>b.onclick=e=>{e.stopPropagation();addToCart(b)});
 }
-renderCatalog();renderCart();bindDynamic();go('onboarding');
+renderCatalog();renderCart();bindDynamic();go('onboarding',false);
 
 $$('#filters .chip[data-filter]').forEach(c=>c.onclick=()=>{
- $$('#filters .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');
+ $$('#filters .chip[data-filter]').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});
+ c.classList.add('sel');c.setAttribute('aria-pressed','true');
  renderCatalog(c.dataset.filter);bindDynamic();});
-$$('.plat,.stockrow').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');
+$$('.plat,.stockrow').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');b.setAttribute('aria-pressed',b.classList.contains('sel'));
  const cb=b.querySelector('.checkbox');if(cb)cb.classList.toggle('on',b.classList.contains('sel'));
  const t=b.querySelector('.tick');if(t)t.style.display=b.classList.contains('sel')?'':'none';});
 $$('.option:not(.wide)').forEach(b=>b.onclick=()=>{
- b.parentElement.querySelectorAll('.option').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');});
+ b.parentElement.querySelectorAll('.option').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});
+ b.classList.add('sel');b.setAttribute('aria-checked','true');});
 $$('.option.wide').forEach(b=>b.onclick=()=>{
  let s=b.previousElementSibling;const group=[b];
  while(s&&s.classList.contains('option')){group.push(s);s=s.previousElementSibling}
  s=b.nextElementSibling;while(s&&s.classList.contains('option')){group.push(s);s=s.nextElementSibling}
- group.forEach(x=>{x.classList.remove('sel');const d=x.querySelector('.radio-dot');if(d)d.classList.remove('on')});
- b.classList.add('sel');const d=b.querySelector('.radio-dot');if(d)d.classList.add('on');});
-$$('.chips .chip:not([data-filter])').forEach(c=>c.onclick=()=>{if(c.closest('.fav-plats')){c.classList.toggle('sel');return;}
- c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');});
-$$('.fav').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-$$('.alert-row.toggle').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-$('#points-row').onclick=()=>{usePoints=!usePoints;
+ group.forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false');const d=x.querySelector('.radio-dot');if(d)d.classList.remove('on')});
+ b.classList.add('sel');b.setAttribute('aria-checked','true');const d=b.querySelector('.radio-dot');if(d)d.classList.add('on');});
+$$('.chips .chip:not([data-filter])').forEach(c=>c.onclick=()=>{if(c.closest('.fav-plats')){c.classList.toggle('sel');c.setAttribute('aria-pressed',c.classList.contains('sel'));return;}
+ c.parentElement.querySelectorAll('.chip').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});
+ c.classList.add('sel');c.setAttribute('aria-pressed','true');});
+$$('.fav').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Remove from favourites':'Add to favourites');toast(on?'Added to favourites':'Removed from favourites')});
+$$('.alert-row.toggle').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-checked',on);});
+$('#points-row').onclick=()=>{usePoints=!usePoints;$('#points-row').setAttribute('aria-checked',usePoints);
  $('#points-row .checkbox').classList.toggle('on',usePoints);renderCart();};
 $('#notify-btn').onclick=e=>{e.currentTarget.innerHTML='Alert set - we will notify you';};
 $('#pay-btn').onclick=()=>{
  const total=cart.reduce((a,i)=>a+i.qty*i.price,0)-(usePoints?6:0);
  $('#confirm-paid').textContent='Paid '+money(Math.max(0,total))+' via Visa •••• 4821';
- $('#confirm-items').innerHTML=cart.map(i=>`<div class="confirm-item"><img src="${i.img}" alt=""><span><b>${i.name}</b><small>${i.meta} • Qty ${i.qty}</small></span><b class="price">${money(i.price*i.qty)}</b></div>`).join('');
- cart=[];usePoints=false;$('#points-row .checkbox').classList.remove('on');renderCart();
+ $('#confirm-items').innerHTML=cart.map(i=>`<div class="confirm-item"><img src="${i.img}" alt="${i.name} cover artwork"><span><b>${i.name}</b><small>${i.meta} • Qty ${i.qty}</small></span><b class="price">${money(i.price*i.qty)}</b></div>`).join('');
+ cart=[];usePoints=false;$('#points-row').setAttribute('aria-checked','false');$('#points-row .checkbox').classList.remove('on');renderCart();
  go('confirmation');toast('Order confirmed - demo, no payment made');};
 $$('.set-store').forEach(b=>b.onclick=()=>{b.textContent='My store';});
-$('#theme-btn').onclick=()=>{const l=$('#screen').classList.toggle('light');
- $('#theme-label').textContent=l?'Light':'Dark';};
 
 /* --- functional layer: toast, cart, search, notifications, theme --- */
 let toastTimer;
@@ -109,6 +115,7 @@ function addToCart(btn){
  if(ex)ex.qty++;else cart.push(item);
  renderCart();
  const badge=$('#cart-badge');badge.classList.remove('pulse');void badge.offsetWidth;badge.classList.add('pulse');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){toast(item.name+' added to cart');return;}
  const scr=$('#screen'),r1=btn.getBoundingClientRect(),r2=badge.getBoundingClientRect(),rs=scr.getBoundingClientRect();
  const dot=document.createElement('span');dot.className='fly-dot';
  dot.style.left=(r1.left-rs.left+r1.width/2-8)+'px';dot.style.top=(r1.top-rs.top+r1.height/2-8)+'px';
@@ -128,18 +135,38 @@ let notifs=[
 function renderNotifs(){
  const n=notifs.filter(x=>!x.read).length;
  $$('.bell-badge-n').forEach(b=>{b.textContent=n;b.style.display=n?'flex':'none'});
+ $$('.bellbtn').forEach(b=>b.setAttribute('aria-label',n?`Notifications, ${n} unread`:'Notifications'));
  $('#notif-list').innerHTML=notifs.map((x,i)=>`<button class="notif ${x.read?'read':''}" data-notif="${i}">
   <span class="nicon"><svg><use href="#${x.icon}"/></svg></span>
   <span style="flex:1"><b>${x.title}</b><small>${x.body}</small><time>${x.time} ago</time></span>
-  <span class="dot"></span></button>`).join('');
- $$('[data-notif]').forEach(b=>b.onclick=()=>{const x=notifs[+b.dataset.notif];x.read=true;renderNotifs();closeNotifs();go(x.go);});
+  <span class="dot" aria-hidden="true"></span></button>`).join('');
+ $$('[data-notif]').forEach(b=>{const x=notifs[+b.dataset.notif];
+  b.setAttribute('aria-label',(x.read?'':'Unread. ')+x.title+'. '+x.body)});
+ $$('[data-notif]').forEach(b=>b.onclick=()=>{const x=notifs[+b.dataset.notif];x.read=true;renderNotifs();closeNotifs(false);go(x.go);});
 }
-function openNotifs(){$('#notif-scrim').hidden=false;requestAnimationFrame(()=>$('#notif-scrim').classList.add('show'));
- $('#notif-panel').classList.add('open');$('#notif-panel').setAttribute('aria-hidden','false');}
-function closeNotifs(){$('#notif-panel').classList.remove('open');$('#notif-panel').setAttribute('aria-hidden','true');
- const sc=$('#notif-scrim');sc.classList.remove('show');setTimeout(()=>sc.hidden=true,300);}
+let lastBell=null;
+function openNotifs(e){lastBell=e&&e.currentTarget?e.currentTarget:document.activeElement;
+ $('#notif-scrim').hidden=false;requestAnimationFrame(()=>$('#notif-scrim').classList.add('show'));
+ const p=$('#notif-panel');p.classList.add('open');p.setAttribute('aria-hidden','false');p.removeAttribute('inert');
+ $$('.bellbtn').forEach(b=>b.setAttribute('aria-expanded','true'));
+ setTimeout(()=>$('#notif-close').focus(),60);}
+function closeNotifs(returnFocus=true){const p=$('#notif-panel');
+ if(!p.classList.contains('open'))return;
+ p.classList.remove('open');p.setAttribute('aria-hidden','true');p.setAttribute('inert','');
+ $$('.bellbtn').forEach(b=>b.setAttribute('aria-expanded','false'));
+ const sc=$('#notif-scrim');sc.classList.remove('show');setTimeout(()=>sc.hidden=true,300);
+ if(returnFocus&&lastBell&&document.contains(lastBell))lastBell.focus();}
 $$('.bellbtn').forEach(b=>b.onclick=openNotifs);
-$('#notif-close').onclick=closeNotifs;$('#notif-scrim').onclick=closeNotifs;
+$('#notif-close').onclick=()=>closeNotifs();$('#notif-scrim').onclick=()=>closeNotifs();
+document.addEventListener('keydown',e=>{
+ const p=$('#notif-panel');
+ if(e.key==='Escape'&&p.classList.contains('open')){e.preventDefault();closeNotifs();return;}
+ if(e.key==='Escape'&&currentView==='search'){e.preventDefault();go('home');return;}
+ if(e.key==='Tab'&&p.classList.contains('open')){
+  const f=[...p.querySelectorAll('button:not([disabled])')].filter(el=>el.offsetParent!==null);
+  if(!f.length)return;const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 $('#notif-read-all').onclick=()=>{notifs.forEach(x=>x.read=true);renderNotifs();toast('All notifications marked as read');};
 renderNotifs();
 /* search results, as Judith screen */
@@ -164,12 +191,12 @@ function renderSearch(q=''){
  const needle=q.trim().toLowerCase();
  const list=searchGames.filter(g=>!needle||(g.name+' '+(g.kw||'')+' '+g.plat+' '+(g.spre?'pre-owned':'')).toLowerCase().includes(needle)
    ||(needle==='pre-owned ps5'&&g.spre)||(needle==='switch 2'&&g.plat==='Switch 2'));
- $('#search-list').innerHTML=list.map(g=>`<article class="result" data-open="${g.view||'detail'}">
-  <div class="art"><img src="${g.img}" alt="">${g.badge&&g.id==='elden'?`<span class="badge-mag">${g.badge}</span>`:''}</div>
+ $('#search-list').innerHTML=list.map(g=>`<article class="result" data-open="${g.view||'detail'}" role="button" tabindex="0" aria-label="${g.name}, view details">
+  <div class="art"><img src="${g.img}" alt="${g.name} cover artwork">${g.badge&&g.id==='elden'?`<span class="badge-mag">${g.badge}</span>`:''}</div>
   <div class="info"><h3>${g.name}</h3>
   ${g.smeta?`<p>${g.smeta}</p>`:''}${g.spre?`<p class="pre">${g.spre}</p>`:''}${g.sout?`<p class="out">${g.sout}</p>`:''}
   <div class="buyrow"><span class="price pink">${money(g.price)}</span>
-  <button class="act ${g.actCls}" data-act="${g.act}" data-name="${g.name}">${g.act}</button></div></div></article>`).join('');
+  <button class="act ${g.actCls}" data-act="${g.act}" data-name="${g.name}" aria-label="${g.act} ${g.name}">${g.act}</button></div></div></article>`).join('');
  $('#search-empty').hidden=list.length>0;
  $('#search-count').textContent=list.length+(list.length===1?' match':' matches');
  $('#search-title').textContent=needle?('Results for "'+q.trim()+'"'):'All games';
@@ -192,9 +219,19 @@ renderRecent();renderSearch('Elden Ring');
 /* theme: real toggle, persisted */
 function applyTheme(light){$('#screen').classList.toggle('light',light);
  $('#theme-label').textContent=light?'Light':'Dark';
+ const t=$('#theme-toggle');
+ if(t){t.querySelector('use').setAttribute('href',light?'#i-moon':'#i-sun');
+  t.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+  t.setAttribute('title',light?'Switch to dark mode':'Switch to light mode');
+  t.setAttribute('aria-pressed',light);}
+ const mb=$('#theme-btn');
+ if(mb){mb.setAttribute('aria-pressed',light);
+  const u=mb.querySelector('use');if(u)u.setAttribute('href',light?'#i-moon':'#i-sun');}
  try{localStorage.setItem('game-theme',light?'light':'dark')}catch(e){}}
-$('#theme-btn').onclick=()=>{const l=!$('#screen').classList.contains('light');applyTheme(l);
- toast(l?'Light mode on':'Dark mode on');};
+function toggleTheme(){const l=!$('#screen').classList.contains('light');applyTheme(l);
+ toast(l?'Light mode on':'Dark mode on');}
+$('#theme-btn').onclick=toggleTheme;
+const themeToggle=$('#theme-toggle');if(themeToggle)themeToggle.onclick=toggleTheme;
 try{if(localStorage.getItem('game-theme')==='light')applyTheme(true);}catch(e){}
 /* remaining buttons do something */
 $('#save-profile').onclick=()=>{const n=$('#edit-name').value.trim()||'Carlos Mendoza';
@@ -214,3 +251,9 @@ $('#sort-btn').onclick=()=>{sortMode=(sortMode+1)%3;
   return sortMode===1?pa-pb:sortMode===2?pb-pa:0;});
  cards.forEach(c=>grid.appendChild(c));toast('Sorted by '+labels[sortMode].toLowerCase());};
 $$('.qr').forEach(q=>q.onclick=()=>toast('Scan in store to use your Socio GAME pass'));
+
+/* accessibility init: decorative icons, radio groups, pressed states */
+$$('svg').forEach(s=>{s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false')});
+$$('.option').forEach(b=>{b.setAttribute('role','radio');b.setAttribute('aria-checked',b.classList.contains('sel'))});
+$$('.chips .chip:not([data-filter])').forEach(c=>c.setAttribute('aria-pressed',c.classList.contains('sel')));
+$$('.checkbox,.radio-dot,.tick,.chev').forEach(el=>el.setAttribute('aria-hidden','true'));
