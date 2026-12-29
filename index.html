@@ -126,7 +126,7 @@
 </section>
 
 <section class="view" data-view="checkout" aria-label="Checkout" tabindex="-1">
- <div class="detail-head"><button class="round" data-go="shipping" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Checkout</b><span class="round plain green"><svg><use href="#i-lock"/></svg></span></div>
+ <div class="detail-head"><button class="round" data-go="shipping" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Checkout</b><span class="head-icon green" role="img" aria-label="Secure checkout" title="Secure checkout"><svg aria-hidden="true"><use href="#i-lock"/></svg></span></div>
  <h2 class="page-title">Delivery method</h2>
  <button class="option wide sel radio" data-delivery="collect"><span class="radio-dot on"></span><span><b>Click &amp; Collect - Madrid Callao</b><small>Plaza del Callao, 2 • Ready in 2 hours</small></span><b class="green">Free</b></button>
  <button class="option wide radio" data-delivery="express"><span class="radio-dot"></span><span><b>Express Home Delivery</b><small>Arrives tomorrow by 14:00 (SEUR)</small></span><b class="price">€3.99</b></button>
@@ -207,7 +207,7 @@
 </section>
 
 <section class="view" data-view="stores" aria-label="Find a GAME store" tabindex="-1">
- <div class="detail-head"><button class="round" data-go="home" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Find a GAME Store</b><span class="round plain pink"><svg><use href="#i-target"/></svg></span></div>
+ <div class="detail-head"><button class="round" data-go="home" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Find a GAME Store</b><button class="round pink" id="locate-btn" type="button" aria-label="Show stores near me" title="Show stores near me"><svg aria-hidden="true"><use href="#i-target"/></svg></button></div>
  <label class="searchbar"><svg><use href="#i-search"/></svg><input value="Madrid, 28013" aria-label="Search stores"></label>
  <div class="map"><img src="assets/map.jpg" alt="Map of central Madrid with GAME stores"><span class="map-chip"><svg class="inline pink"><use href="#i-pin"/></svg> 3 stores within 1.5 km</span></div>
  <h2 class="page-title">Nearest stores</h2>
@@ -224,8 +224,8 @@
 
 
 <section class="view" data-view="edit" aria-label="Edit profile" tabindex="-1">
- <div class="detail-head"><button class="round" data-go="account" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Edit Profile</b><span class="round plain"></span></div>
- <div class="edit-avatar"><img src="assets/avatar.jpg" alt="Carlos Mendoza"><span class="cam"><svg><use href="#i-camera"/></svg></span></div>
+ <div class="detail-head"><button class="round" data-go="account" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Edit Profile</b><span class="head-spacer" aria-hidden="true"></span></div>
+ <div class="edit-avatar"><img src="assets/avatar.jpg" alt="Carlos Mendoza"><button class="cam" id="change-photo" type="button" aria-label="Change profile photo" title="Change profile photo"><svg aria-hidden="true"><use href="#i-camera"/></svg></button><input type="file" id="photo-input" accept="image/*" hidden aria-label="Choose a profile photo"></div>
  <p class="kicker center">SOCIO GAME &nbsp;•&nbsp; #ES-849201</p>
  <label class="field-lbl">Full name<input id="edit-name" autocomplete="name" value="Carlos Mendoza"></label>
  <label class="field-lbl">Email address<input id="edit-email" type="email" autocomplete="email" value="carlos.mendoza@madrid.es"></label>

@@ -385,3 +385,11 @@ button:active{transform:scale(.965)}
 .screen.light .filter-opt.sel{background:#ffe8f1;border:1.5px solid #ab0580}
 .screen.light .filters-count{color:#ab0580}
 .screen.light #filters-btn:not(.sel) .filters-count{background:#ab0580;color:#fff}
+
+/* header spacer/icon: no dead circles */
+.head-spacer{width:44px;height:44px;flex:none;pointer-events:none;background:none!important}
+.head-icon{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:none!important}
+.head-icon svg{width:22px;height:22px}
+.round.plain{background:none!important}
+button.cam{border:0;cursor:pointer;padding:0}
+.edit-avatar .cam{width:44px;height:44px}

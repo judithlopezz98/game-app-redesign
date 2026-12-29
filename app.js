@@ -567,3 +567,13 @@ $$('svg').forEach(s=>{s.setAttribute('aria-hidden','true');s.setAttribute('focus
 $$('.option').forEach(b=>{b.setAttribute('role','radio');b.setAttribute('aria-checked',b.classList.contains('sel'))});
 $$('.chips .chip:not([data-filter])').forEach(c=>c.setAttribute('aria-pressed',c.classList.contains('sel')));
 $$('.checkbox,.radio-dot,.tick,.chev').forEach(el=>el.setAttribute('aria-hidden','true'));
+
+/* header buttons that looked tappable now work */
+const locateBtn=$('#locate-btn');
+if(locateBtn)locateBtn.onclick=()=>toast('Showing 3 stores near Madrid, 28013');
+const photoBtn=$('#change-photo'),photoInput=$('#photo-input');
+if(photoBtn&&photoInput){photoBtn.onclick=()=>photoInput.click();
+ photoInput.onchange=()=>{const f=photoInput.files&&photoInput.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);
+  document.querySelectorAll('.edit-avatar img,.profile img').forEach(im=>im.src=url);
+  toast('Profile photo updated');};}
