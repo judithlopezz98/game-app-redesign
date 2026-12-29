@@ -1,35 +1,223 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAME App Redesign 2027 · Prototype</title>
-<meta name="description" content="Navigable prototype of the GAME Spain app redesign, 2021 vs 2027. Personal concept by Judith Lopez.">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div class="stage">
-  <div class="phone" role="application" aria-label="GAME app prototype">
-    <header class="appbar">
-      <button class="icon-btn back" id="backBtn" aria-label="Back" hidden>←</button>
-      <div class="brand" id="brand">GAME <span class="es">ES</span></div>
-      <div class="appbar-actions">
-        <button class="store-pill" data-go="stores">🏪 Madrid Callao</button>
-        <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme">🌙</button>
-      </div>
-    </header>
-    <main id="view" class="view" tabindex="-1"></main>
-    <nav class="tabbar" aria-label="Main">
-      <button data-tab="home" class="tab active"><span>⌂</span>Home</button>
-      <button data-tab="catalog" class="tab"><span>🎮</span>Catalog</button>
-      <button data-tab="search" class="tab"><span>⌕</span>Search</button>
-      <button data-tab="cart" class="tab"><span class="cart-ico">🛍<em id="cartCount" hidden>0</em></span>Cart</button>
-      <button data-tab="account" class="tab"><span>👤</span>Account</button>
-    </nav>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </div>
-  <p class="stage-note">GAME App Redesign · 2021 vs 2027 · Personal concept prototype by <a href="https://judithlopezportfolio.framer.website/work/game-app-redesign-2027">Judith Lopez</a>. Not affiliated with GAME.</p>
-</div>
-<script src="app.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAME App Redesign 2027 · Prototype</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="stage"><div class="phone"><div class="screen" id="screen">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.2-1.8 4-4 4-1.2 0-2.2-.5-3-1.3H9C8.2 16.5 7.2 17 6 17c-2.2 0-4-1.8-4-4a5 5 0 0 1 5-5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 11v4M5.5 13h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10l1.2-5h13.6L20 10M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 10M5.5 13v7h13v-7M9.5 20v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z" fill="currentColor"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 7l3-3 3 3M17 17l-3 3-3-3M5 12a7 7 0 0 1 12-4.9M19 12a7 7 0 0 1-12 4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-dpad" viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7s-5 0-5-2.5C7 2 12 3 12 7zm0 0s5 0 5-2.5C17 2 12 3 12 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main class="views">
+<section class="view active" data-view="onboarding">
+ <div class="toprow"><div class="brand">GAME <span class="es">ES</span></div><div class="dots"><i class="on"></i><i></i><i></i></div><button class="linkbtn" data-go="home">Skip</button></div>
+ <img class="ob-hero" src="assets/onboarding-hero.jpg" alt="Controller and handheld console">
+ <h1 class="ob-title">Play more, pay<br>less across Spain.</h1>
+ <p class="muted">Pick your platforms to personalize pre-owned deals, local store stock, and Socio GAME rewards.</p>
+ <h3 class="lbl">Your platforms</h3>
+ <div class="plat-grid">
+  <button class="plat sel"><svg><use href="#i-pad"/></svg>PS5<svg class="tick"><use href="#i-check"/></svg></button>
+  <button class="plat sel"><svg><use href="#i-dpad"/></svg>Switch 2<svg class="tick"><use href="#i-check"/></svg></button>
+  <button class="plat"><svg><use href="#i-pad"/></svg>Xbox</button>
+  <button class="plat"><svg><use href="#i-laptop"/></svg>PC Gaming</button>
+ </div>
+ <button class="stockrow sel"><svg class="pink"><use href="#i-pin"/></svg><span><b>Enable local store stock</b><small>Instant 2h Click &amp; Collect alerts</small></span><span class="checkbox on"></span></button>
+ <button class="cta" data-go="home">Start exploring GAME <span aria-hidden="true">→</span></button>
+</section>
+
+<section class="view" data-view="home">
+ <div class="apphead"></div>
+ <article class="hero-card" data-go="detail">
+  <img src="assets/cyberpunk.jpg" alt="Cyberpunk 2077 Ultimate artwork">
+  <div class="hero-copy"><span class="badge-mag">-30% WINTER DROP</span><span class="hero-plat">PS5 • XBOX • PC</span>
+  <h2>Cyberpunk<br>2077 Ultimate</h2><p>Includes Phantom Liberty. Pre-owned from €29.95.</p>
+  <p class="price pink">€39.99 <s>€59.99</s></p></div>
+ </article>
+ <div class="sec-head"><h2>Browse by platform</h2><button class="linkbtn pink" data-go="catalog">View all</button></div>
+ <div class="browse">
+  <button data-go="catalog"><svg><use href="#i-pad"/></svg>PS5</button>
+  <button data-go="catalog"><svg><use href="#i-dpad"/></svg>Switch 2</button>
+  <button data-go="catalog"><svg><use href="#i-pad"/></svg>Xbox</button>
+  <button data-go="catalog"><svg class="yellow"><use href="#i-recycle"/></svg>Pre-owned</button>
+ </div>
+ <div class="sec-head"><h2>Best sellers in Spain</h2><button class="linkbtn pink" data-go="catalog">See catalog</button></div>
+ <div class="grid" id="home-grid"></div>
+ <button class="promo" data-go="catalog"><span><small class="yellow">GAME PRE-OWNED</small><b>Save up to 45% on tested games</b><small>1-year warranty • Instant store pickup</small></span><span class="arrow">→</span></button>
+</section>
+
+<section class="view" data-view="catalog">
+ <div class="apphead"></div>
+ <div class="sec-head big"><h2>Game Catalog</h2><span class="count">148 results</span></div>
+ <div class="chips" id="filters">
+  <button class="chip"><svg><use href="#i-sliders"/></svg>Filters</button>
+  <button class="chip sel" data-filter="PS5">PS5</button>
+  <button class="chip" data-filter="Switch 2">Switch 2</button>
+  <button class="chip" data-filter="Pre-owned">Pre-owned</button>
+  <button class="chip" data-filter="Xbox">Xbox</button>
+ </div>
+ <div class="subrow"><span class="chip dark-mag">Under €60 <button aria-label="Remove filter">×</button></span><span class="sort">⇅ Best sellers</span></div>
+ <div class="grid" id="catalog-grid"></div>
+ <button class="promo" data-go="preorder"><span><small class="yellow">PRE-ORDER</small><b>The Witcher IV: Polaris</b><small>Only €5.00 deposit today • 14 Nov 2027</small></span><span class="arrow">→</span></button>
+ <button class="promo" data-go="outofstock"><span><small class="yellow">CONSOLE BUNDLE</small><b>Nintendo Switch 2 Mario Kart Bundle</b><small>Sold out online &amp; Madrid Callao</small></span><span class="arrow">→</span></button>
+</section>
+
+<section class="view" data-view="detail">
+ <div class="detail-head"><button class="round" data-go="catalog" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Game Details</b><button class="round fav" aria-label="Favourite"><svg><use href="#i-heart"/></svg></button></div>
+ <div class="detail-art"><img src="assets/elden-wide.jpg" alt="Elden Ring Shadow Edition artwork"><span class="badge-mag">-20%</span><span class="badge-dark">PEGI 16</span></div>
+ <div class="kicker-row"><span class="kicker">BANDAI NAMCO • ACTION RPG</span><span class="rating"><svg class="yellow"><use href="#i-star"/></svg>4.9 <span class="muted">(842)</span></span></div>
+ <h2 class="detail-title">Elden Ring: Shadow Edition</h2>
+ <div class="price-row"><span class="price">€49.99 <s>€59.99</s></span><span class="pink small">+250 GAME Points</span></div>
+ <h3 class="lbl">Edition &amp; Condition</h3>
+ <div class="two">
+  <button class="option sel"><span>Brand New <svg class="tick"><use href="#i-check"/></svg></span><b class="pink price">€49.99</b></button>
+  <button class="option"><span>Pre-owned <em class="badge-brown">-30%</em></span><b class="price">€34.95</b></button>
+ </div>
+ <h3 class="lbl">Platform</h3>
+ <div class="chips"><button class="chip sel">PS5</button><button class="chip">Xbox Series X</button><button class="chip">PC Steam</button></div>
+ <h3 class="lbl">Stock in GAME Stores</h3>
+ <div class="card">
+  <div class="row-between"><b><svg class="inline pink"><use href="#i-store"/></svg> GAME Madrid Callao</b><span class="badge-green">In stock (6 left)</span></div>
+  <div class="row-between muted small"><span>Click &amp; Collect ready in 2 hours • Free</span><button class="linkbtn pink" data-go="stores">Change store</button></div>
+ </div>
+ <h3 class="lbl">Overview</h3>
+ <p class="muted">Includes the full base game plus the Shadow of the Erdtree expansion on disc. Explore the Land of Shadow with 60 FPS performance mode on PS5.</p>
+ <button class="cta" data-add><svg><use href="#i-bag"/></svg> Add to cart — €49.99</button>
+</section>
+
+<section class="view" data-view="cart">
+ <div class="apphead"></div>
+ <div class="sec-head big"><h2>Your Cart</h2><span class="count" id="cart-count-label">2 items</span></div>
+ <div id="cart-items"></div>
+ <button class="card row-card" id="points-row"><svg class="pink"><use href="#i-tag"/></svg><span><b>Use 2,450 GAME Points</b><small>Save €6.00 on this order</small></span><span class="checkbox"></span></button>
+ <div class="card totals">
+  <div class="row-between muted"><span>Subtotal</span><span class="price" id="subtotal">€94.94</span></div>
+  <div class="row-between muted"><span>Click &amp; Collect (Madrid Callao)</span><b class="green">Free</b></div>
+  <div class="row-between total"><b>Total</b><b class="price pink" id="total">€94.94</b></div>
+  <button class="cta" data-go="checkout" id="checkout-btn">Proceed to checkout — €94.94</button>
+ </div>
+</section>
+
+<section class="view" data-view="checkout">
+ <div class="detail-head"><button class="round" data-go="cart" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Checkout</b><span class="round plain green"><svg><use href="#i-lock"/></svg></span></div>
+ <h2 class="page-title">Delivery method</h2>
+ <button class="option wide sel radio"><span class="radio-dot on"></span><span><b>Click &amp; Collect — Madrid Callao</b><small>Plaza del Callao, 2 • Ready in 2 hours</small></span><b class="green">Free</b></button>
+ <button class="option wide radio"><span class="radio-dot"></span><span><b>Express Home Delivery</b><small>Arrives tomorrow by 14:00 (SEUR)</small></span><b class="price">€3.99</b></button>
+ <h2 class="page-title">Payment</h2>
+ <button class="option wide sel radio"><span class="radio-dot on"></span><svg class="pink"><use href="#i-card"/></svg><span><b>Visa •••• 4821</b><small>Expires 09/28</small></span></button>
+ <button class="option wide radio"><span class="radio-dot"></span><svg class="pink"><use href="#i-card"/></svg><span><b>Bizum</b><small>Instant mobile payment</small></span></button>
+ <div class="card totals">
+  <h3>Order Summary (2 items)</h3>
+  <div class="row-between muted"><span>Elden Ring: Shadow Edition (PS5)</span><span class="price">€49.99</span></div>
+  <div class="row-between muted"><span>Astro Bot: Cosmic Tour (Pre-owned)</span><span class="price">€44.95</span></div>
+  <div class="row-between muted"><span>GAME Points earned</span><span class="pink price">+475 pts</span></div>
+  <div class="row-between total"><b>Total to pay</b><b class="price pink">€94.94</b></div>
+ </div>
+ <button class="cta" id="pay-btn"><svg><use href="#i-lock"/></svg> Pay €94.94</button>
+ <p class="fine">30-day returns in any GAME Spain store • Protected by 3D Secure</p>
+ <p class="fine demo">Portfolio demo. No real payment is made.</p>
+</section>
+
+<section class="view" data-view="account">
+ <div class="apphead"></div>
+ <div class="profile"><img src="assets/avatar.jpg" alt="Carlos Mendoza"><div><h2>Carlos Mendoza</h2><p class="kicker">SOCIO GAME &nbsp;•&nbsp; #ES-849201</p></div><button class="round" aria-label="Settings"><svg><use href="#i-gear"/></svg></button></div>
+ <div class="points-card">
+  <div class="row-between"><small>GAME POINTS BALANCE</small><span class="qr"><svg><use href="#i-qr"/></svg></span></div>
+  <div class="points">2,450 pts</div><p>Worth €6.00 in store &amp; online</p>
+  <div class="row-between"><span>Store credit: <b>€18.50</b></span><button class="linkbtn white">Show pass in store</button></div>
+ </div>
+ <div class="sec-head"><h2>Recent Orders</h2><span class="pink small">2 active</span></div>
+ <div class="card order"><div class="row-between muted small"><span class="price">#GM-2026-9941</span><span class="badge-green">Ready for pickup</span></div>
+  <div class="row-between"><b>Ghost of Yōtei (PS5)</b><b class="price">€74.99</b></div><p class="muted small">GAME Madrid Callao • Dec 27</p></div>
+ <div class="card order"><div class="row-between muted small"><span class="price">#GM-2026-8712</span><span class="badge-grey">Delivered</span></div>
+  <div class="row-between"><b>EA Sports FC 27 (Pre-owned)</b><b class="price">€39.95</b></div><p class="muted small">Home delivery • Dec 12</p></div>
+ <div class="card menu">
+  <button><svg class="pink"><use href="#i-recycle"/></svg>Trade-in value estimator<svg class="chev"><use href="#i-chev"/></svg></button>
+  <button data-go="stores"><svg class="pink"><use href="#i-store"/></svg>My store: Madrid Callao<svg class="chev"><use href="#i-chev"/></svg></button>
+  <button id="theme-btn"><svg class="pink"><use href="#i-star"/></svg>Appearance: <span id="theme-label">Dark</span><svg class="chev"><use href="#i-chev"/></svg></button>
+ </div>
+</section>
+
+<section class="view" data-view="preorder">
+ <div class="detail-head"><button class="round" data-go="catalog" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Pre-order</b><button class="round fav" aria-label="Favourite"><svg><use href="#i-heart"/></svg></button></div>
+ <div class="detail-art"><img src="assets/witcher.jpg" alt="The Witcher IV Polaris artwork"><span class="badge-mag">PRE-ORDER</span><span class="badge-dark">PEGI 18</span>
+  <div class="release"><span><svg class="inline"><use href="#i-cal"/></svg> Release date</span><span class="pink price">14 NOV 2027</span></div></div>
+ <p class="kicker">CD PROJEKT RED • OPEN-WORLD RPG</p>
+ <h2 class="detail-title">The Witcher IV: Polaris</h2>
+ <div class="price-row"><span class="price">€79.99 <span class="green small">Only €5.00 deposit today</span></span><span class="pink small">+400 GAME Points</span></div>
+ <h3 class="lbl">Choose Edition</h3>
+ <div class="two">
+  <button class="option sel"><span>Standard <svg class="tick"><use href="#i-check"/></svg></span><b class="pink price">€79.99</b><small>+ Steelbook bonus</small></button>
+  <button class="option"><span>Collector's <em class="badge-mag sm">Excl.</em></span><b class="price">€119.99</b><small>Artbook + Medallion</small></button>
+ </div>
+ <h3 class="lbl">Platform</h3>
+ <div class="chips"><button class="chip sel">PS5</button><button class="chip">Xbox Series X</button><button class="chip">PC (Steam)</button></div>
+ <div class="card perks"><h3>GAME Spain Pre-order Perks</h3>
+  <p><svg class="inline pink"><use href="#i-tag"/></svg> Pay €5.00 deposit now, rest on launch day (14 Nov 2027)</p>
+  <p><svg class="inline pink"><use href="#i-gift"/></svg> Exclusive School of the Lynx Steelbook + Digital OST</p>
+  <p><svg class="inline pink"><use href="#i-store"/></svg> Day-1 pickup at Madrid Callao or free launch delivery</p></div>
+ <button class="cta" data-add><svg><use href="#i-tag"/></svg> Pre-order now — €5.00 deposit</button>
+</section>
+
+<section class="view" data-view="outofstock">
+ <div class="detail-head"><button class="round" data-go="catalog" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Product Details</b><button class="round fav" aria-label="Favourite"><svg><use href="#i-heart"/></svg></button></div>
+ <div class="detail-art short"><img src="assets/switch2.jpg" alt="Nintendo Switch 2 Mario Kart Bundle"><span class="badge-red">⊘ OUT OF STOCK</span></div>
+ <p class="kicker">NINTENDO • CONSOLE BUNDLE</p>
+ <h2 class="detail-title">Nintendo Switch 2<br>Mario Kart Bundle</h2>
+ <div class="price-row"><span class="price">€469.99</span><span class="salmon small">Sold out online &amp; Madrid Callao</span></div>
+ <div class="card alert-card">
+  <div class="alert-head"><span class="bell-badge"><svg><use href="#i-bell"/></svg></span><span><b>Get a restock alert</b><small>We will notify you the moment new units arrive online or at your local GAME store.</small></span></div>
+  <button class="alert-row toggle on"><svg><use href="#i-bell"/></svg><span>Push notification (instant)</span><svg class="tick"><use href="#i-check"/></svg></button>
+  <button class="alert-row toggle on"><svg><use href="#i-mail"/></svg><span>Email alert<small>carlos.mendoza@email.es</small></span><svg class="tick"><use href="#i-check"/></svg></button>
+  <button class="alert-row" data-go="stores"><svg><use href="#i-store"/></svg><span><b>Check other Madrid stores</b></span><svg class="chev"><use href="#i-chev"/></svg></button>
+ </div>
+ <h2 class="page-title">Available now</h2>
+ <button class="card row-card avail"><img src="assets/mariokart.jpg" alt="Mario Kart World"><span><small class="green">In stock • Madrid Callao</small><b>Mario Kart World</b><span class="price pink">€69.99</span></span><svg class="chev"><use href="#i-chev"/></svg></button>
+ <button class="cta" id="notify-btn"><svg><use href="#i-bell"/></svg> Notify me when in stock</button>
+</section>
+
+<section class="view" data-view="stores">
+ <div class="detail-head"><button class="round" data-go="home" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Find a GAME Store</b><span class="round plain pink"><svg><use href="#i-target"/></svg></span></div>
+ <label class="searchbar"><svg><use href="#i-search"/></svg><input value="Madrid, 28013" aria-label="Search stores"></label>
+ <div class="map"><img src="assets/map.jpg" alt="Map of central Madrid with GAME stores"><span class="map-chip"><svg class="inline pink"><use href="#i-pin"/></svg> 3 stores within 1.5 km</span></div>
+ <h2 class="page-title">Nearest stores</h2>
+ <div class="card store sel"><div class="row-between"><b>GAME Madrid Callao <span class="pink price small">0.4 km</span></b><span class="badge-green">My store</span></div>
+  <p class="muted small">Plaza del Callao, 2 • Open until 21:30</p>
+  <div class="row-between"><span class="green small">Click &amp; Collect in 2h</span><button class="linkbtn pink">View store stock</button></div></div>
+ <div class="card store"><div class="row-between"><b>GAME Gran Vía <span class="muted price small">0.8 km</span></b></div>
+  <p class="muted small">Calle Gran Vía, 48 • Open until 22:00</p>
+  <div class="row-between"><span class="muted small">Click &amp; Collect in 2h</span><button class="chip sm set-store">Set as my store</button></div></div>
+ <div class="card store"><div class="row-between"><b>GAME Puerta del Sol <span class="muted price small">1.1 km</span></b></div>
+  <p class="muted small">Calle Preciados, 19 • Open until 21:30</p>
+  <div class="row-between"><span class="muted small">Pre-owned trade-in counter</span><button class="chip sm set-store">Set as my store</button></div></div>
+</section>
+</main>
+<nav class="tabbar" id="tabbar">
+ <button data-go="home" class="active"><svg><use href="#i-home"/></svg>Home</button>
+ <button data-go="catalog"><svg><use href="#i-pad"/></svg>Catalog</button>
+ <button data-go="cart"><span class="bagwrap"><svg><use href="#i-bag"/></svg><em id="cart-badge">2</em></span>Cart</button>
+ <button data-go="account"><svg><use href="#i-user"/></svg>Account</button>
+</nav>
+</div></div></div>
+<script src="app.js"></script></body></html>
