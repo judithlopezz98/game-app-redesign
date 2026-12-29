@@ -314,7 +314,6 @@ button:active{transform:scale(.965)}
 .trash{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
 #remove-price{min-width:32px;min-height:32px}
 #search-clear{min-width:44px;min-height:44px}
-.theme-toggle{color:var(--pink)}
 .screen.light{--muted:#654653;--pink:#8a044f;--green:#0f5a30}
 .screen.light .muted,.screen.light .game p,.screen.light .result p,.screen.light .hero-copy p,
 .screen.light .option small,.screen.light .alert-head small,.screen.light .alert-row small,
@@ -339,7 +338,6 @@ button:active{transform:scale(.965)}
 .screen.light .chip{color:#241419}
 .screen.light .chip.sel{color:#fff}
 .screen.light .sort{color:#5f4250}
-.screen.light .theme-toggle{color:#8a044f}
 .fine.demo{color:#c9b3bc}
 .result .out{color:#ff9d8a}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -219,11 +219,6 @@ renderRecent();renderSearch('Elden Ring');
 /* theme: real toggle, persisted */
 function applyTheme(light){$('#screen').classList.toggle('light',light);
  $('#theme-label').textContent=light?'Light':'Dark';
- const t=$('#theme-toggle');
- if(t){t.querySelector('use').setAttribute('href',light?'#i-moon':'#i-sun');
-  t.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
-  t.setAttribute('title',light?'Switch to dark mode':'Switch to light mode');
-  t.setAttribute('aria-pressed',light);}
  const mb=$('#theme-btn');
  if(mb){mb.setAttribute('aria-pressed',light);
   const u=mb.querySelector('use');if(u)u.setAttribute('href',light?'#i-moon':'#i-sun');}
@@ -231,7 +226,6 @@ function applyTheme(light){$('#screen').classList.toggle('light',light);
 function toggleTheme(){const l=!$('#screen').classList.contains('light');applyTheme(l);
  toast(l?'Light mode on':'Dark mode on');}
 $('#theme-btn').onclick=toggleTheme;
-const themeToggle=$('#theme-toggle');if(themeToggle)themeToggle.onclick=toggleTheme;
 try{if(localStorage.getItem('game-theme')==='light')applyTheme(true);}catch(e){}
 /* remaining buttons do something */
 $('#save-profile').onclick=()=>{const n=$('#edit-name').value.trim()||'Carlos Mendoza';
