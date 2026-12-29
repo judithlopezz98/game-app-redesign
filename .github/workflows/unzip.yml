@@ -1,0 +1,32 @@
+name: Unzip prototype
+on: push
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract prototype to repository root
+        run: |
+          set -e
+          rm -rf __extract
+          mkdir __extract
+          unzip -q -o game-app-redesign.zip -d __extract
+          rm -f game-app-redesign.zip README.md
+          rm -f .github/workflows/unzip.yml
+          SRC=__extract
+          if [ ! -f "$SRC/index.html" ]; then
+            COUNT=$(find "$SRC" -mindepth 1 -maxdepth 1 | wc -l)
+            ONLY=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            if [ "$COUNT" -eq 1 ] && [ -n "$ONLY" ] && [ -f "$ONLY/index.html" ]; then
+              SRC="$ONLY"
+            fi
+          fi
+          cp -a "$SRC"/. .
+          rm -rf __extract
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add GAME app redesign prototype"
+          git push
